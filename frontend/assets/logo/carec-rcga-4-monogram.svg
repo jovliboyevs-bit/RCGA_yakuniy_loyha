@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" role="img" aria-label="CAREC RCGA monogram logo">
+  <title>CAREC RCGA — monogram (dark)</title>
+  <rect width="520" height="150" rx="18" fill="#061d10"/>
+  <path d="M75 20l50 22v50c0 22-20 38-50 48-30-10-50-26-50-48V42z" fill="#1a6b3a" stroke="#82d4a3" stroke-width="3"/>
+  <text x="75" y="102" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-style="italic" font-weight="600" fill="#fff">R</text>
+  <path d="M75 52c0-8 6-14 14-14 0 8-6 14-14 14Z" fill="#82d4a3"/>
+  <text x="160" y="76" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="600" fill="#fff" letter-spacing="2">RCGA</text>
+  <text x="162" y="104" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#b08648" letter-spacing="5">CAREC</text>
+  <text x="162" y="124" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#c5cac3" letter-spacing="0.8">REGIONAL CENTER FOR GREEN AGRICULTURE</text>
+</svg>

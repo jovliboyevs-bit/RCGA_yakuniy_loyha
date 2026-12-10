@@ -12,6 +12,7 @@ class SearchResult(BaseModel):
     news: List[NewsResponse] = []
     events: List[EventResponse] = []
     institutions: Optional[List[InstitutionResponse]] = []
+    resources: List[dict] = []
 
 class StatsResponse(BaseModel):
     countries_count: int = 8

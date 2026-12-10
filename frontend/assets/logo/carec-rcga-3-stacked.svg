@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-label="CAREC RCGA stacked logo">
+  <title>CAREC RCGA — stacked</title>
+  <g transform="translate(180 62)">
+    <path d="M0 40V-14" stroke="#1a6b3a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 -2c-22 0-34-14-34-36 22 0 34 14 34 36Z" fill="#4ab574"/>
+    <path d="M0 -14c0-20 12-34 34-34 0 22-12 34-34 34Z" fill="#1a6b3a"/>
+    <path d="M-28 40h56" stroke="#b08648" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="180" y="168" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="600" fill="#0c321c" letter-spacing="2">RCGA</text>
+  <line x1="60" y1="190" x2="300" y2="190" stroke="#b08648" stroke-width="2"/>
+  <text x="180" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1a6b3a" letter-spacing="6">CAREC</text>
+  <text x="180" y="236" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4a514d" letter-spacing="0.8">Regional Center for Green Agriculture</text>
+</svg>

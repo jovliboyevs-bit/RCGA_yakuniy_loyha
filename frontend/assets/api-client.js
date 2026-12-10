@@ -19,6 +19,7 @@ const RCGA_API = {
     }
     const data = await res.json();
     localStorage.setItem('rcga_token', data.access_token);
+    if (data.refresh_token) localStorage.setItem('rcga_refresh', data.refresh_token);
     localStorage.setItem('rcga_user', JSON.stringify(data.user));
     return data;
   },
@@ -203,6 +204,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const isAdmin = r === 'SUPERADMIN' || r === 'MODERATOR' || r === 'CONTENTEDITOR';
           if (isAdmin) {
             window.location.href = 'admin.html';
+          } else if (r === 'UNIVERSITY') {
+            window.location.href = 'cabinet.html';
           } else {
             window.location.href = 'index.html';
           }

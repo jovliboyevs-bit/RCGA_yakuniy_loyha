@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="CAREC RCGA emblem">
+  <title>CAREC RCGA — circular emblem</title>
+  <defs><path id="arc" d="M110 110m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0"/></defs>
+  <circle cx="110" cy="110" r="106" fill="#0c321c"/>
+  <circle cx="110" cy="110" r="64" fill="#1a6b3a"/>
+  <circle cx="110" cy="110" r="100" fill="none" stroke="#b08648" stroke-width="2"/>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="3.1"><textPath href="#arc" startOffset="2%">CAREC · REGIONAL CENTER FOR GREEN AGRICULTURE ·</textPath></text>
+  <path d="M110 150V92" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M110 108c-18 0-28-12-28-30 18 0 28 12 28 30Z" fill="#82d4a3"/>
+  <path d="M110 94c0-16 10-28 28-28 0 18-10 28-28 28Z" fill="#fff"/>
+  <text x="110" y="135" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#fff" letter-spacing="1.5">RCGA</text>
+</svg>

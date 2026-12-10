@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Students' Start-ups — RCGA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css"/>
+<link rel="stylesheet" href="assets/repo.css"/>
+</head>
+<body data-page="startups">
+
+<div class="scroll-progress"></div>
+<div id="nav-mount"></div>
+
+<section class="page-hero">
+  <div class="container-wide">
+    <div class="crumbs">
+      <a href="index.html" data-uz="Bosh sahifa" data-en="Home" data-ru="Главная">Bosh sahifa</a>
+      <span class="sep">/</span>
+      <span data-uz="Talabalar startaplari" data-en="Students' Start-ups" data-ru="Студенческие стартапы">Talabalar startaplari</span>
+    </div>
+    <h1 data-uz="Talabalar startaplari va yashil tadbirkorlik" data-en="Students' start-ups and green entrepreneurship" data-ru="Студенческие стартапы и зелёное предпринимательство">Talabalar startaplari va yashil tadbirkorlik</h1>
+    <p class="lead" data-uz="Universitet talabalarining innovatsion loyihalari va yashil biznes g'oyalari." data-en="Innovative projects and green business ideas by university students." data-ru="Инновационные проекты и идеи зелёного бизнеса студентов университетов.">Universitet talabalarining innovatsion loyihalari va yashil biznes g'oyalari.</p>
+  </div>
+</section>
+
+<section class="section-tight" style="padding-bottom:120px">
+  <div class="container-wide"><div id="repo-root" translate="no"></div></div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="assets/partials.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/api-client.js"></script>
+<script src="assets/repo.js"></script>
+<script>
+  RCGA_REPO.mountBrowser(document.getElementById('repo-root'), { section: 'startups', sectionChips: false, pageSize: 12 });
+</script>
+</body>
+</html>

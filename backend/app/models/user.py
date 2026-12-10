@@ -9,6 +9,7 @@ class UserRole(str, enum.Enum):
     SUPERADMIN = "SUPERADMIN"
     MODERATOR = "MODERATOR"
     RESEARCHER = "RESEARCHER"
+    UNIVERSITY = "UNIVERSITY"  # university data-entry account (content goes through moderation)
     FARMER = "FARMER"
     USER = "USER"
 

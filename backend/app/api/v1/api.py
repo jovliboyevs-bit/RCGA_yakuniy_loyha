@@ -1,7 +1,11 @@
 from fastapi import APIRouter
-from backend.app.api.v1.endpoints import auth, news, events, publications, institutions, search, stats, ai_advisor, upload, admin
+from backend.app.api.v1.endpoints import auth, news, events, publications, institutions, search, stats, ai_advisor, upload, admin, resources, indicators, catalog_admin
 
 api_router = APIRouter()
+api_router.include_router(resources.catalog_router, tags=["Catalog (themes, sections, form schemas)"])
+api_router.include_router(resources.router, prefix="/resources", tags=["Regional Knowledge Repository"])
+api_router.include_router(catalog_admin.router, prefix="/catalog", tags=["Catalog management (staff)"])
+api_router.include_router(indicators.router, prefix="/indicators", tags=["Statistical Indicators"])
 
 api_router.include_router(auth.router, prefix="/auth", tags=["Authentication & RBAC"])
 api_router.include_router(news.router, prefix="/news", tags=["News & Portal"])

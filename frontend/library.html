@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Regional Knowledge Repository — RCGA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css"/>
+<link rel="stylesheet" href="assets/repo.css"/>
+</head>
+<body data-page="library">
+
+<div class="scroll-progress"></div>
+<div id="nav-mount"></div>
+
+<section class="page-hero">
+  <div class="container-wide">
+    <div class="crumbs">
+      <a href="index.html" data-uz="Bosh sahifa" data-en="Home" data-ru="Главная">Bosh sahifa</a>
+      <span class="sep">/</span>
+      <span data-uz="Bilimlar markazi" data-en="Knowledge Repository" data-ru="Центр знаний">Bilimlar markazi</span>
+    </div>
+    <h1 data-uz="Mintaqaviy bilimlar va resurslar markazi" data-en="Regional Knowledge Repository and Resource Center" data-ru="Региональный центр знаний и ресурсов">Mintaqaviy bilimlar va resurslar markazi</h1>
+    <p class="lead" data-uz="Yagona elektron kutubxona: ilmiy maqolalar, qo'llanmalar, ilg'or tajribalar, milliy strategiyalar, o'quv materiallari, xizmatlar va talabalar startaplari." data-en="A single digital library: research papers, guidelines, good practices, national strategies, training materials, services and student start-ups." data-ru="Единая электронная библиотека: научные статьи, руководства, передовой опыт, национальные стратегии, учебные материалы, услуги и студенческие стартапы.">Yagona elektron kutubxona: ilmiy maqolalar, qo'llanmalar, ilg'or tajribalar, milliy strategiyalar, o'quv materiallari, xizmatlar va talabalar startaplari.</p>
+  </div>
+</section>
+
+<section class="section-tight" style="padding-bottom:120px">
+  <div class="container-wide"><div id="repo-root" translate="no"></div></div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="assets/partials.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/api-client.js"></script>
+<script src="assets/repo.js"></script>
+<script>
+  RCGA_REPO.mountBrowser(document.getElementById('repo-root'), { section: null, sectionChips: true, pageSize: 12 });
+</script>
+</body>
+</html>

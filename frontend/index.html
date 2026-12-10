@@ -337,6 +337,39 @@
     </div>
   </section>
 
+  <!-- NINE THEMATIC AREAS -->
+  <section class="section bg-cream">
+    <div class="container-wide">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-label"><span class="num">ii.</span>
+            <span data-uz="Tematik yo'nalishlar" data-en="Thematic areas" data-ru="Тематические направления">Tematik yo'nalishlar</span></div>
+          <h2><span data-uz="To'qqizta yo'nalish" data-en="Nine areas" data-ru="Девять направлений">To'qqizta yo'nalish</span> <em
+              data-uz="bitta platformada." data-en="one platform." data-ru="одна платформа.">bitta platformada.</em></h2>
+        </div>
+        <p class="lead" data-uz="Har bir yo'nalishda statistik ko'rsatkichlar, hujjatlar va amaliy tajribalar to'plangan."
+          data-en="Each area brings together statistical indicators, documents and good practices."
+          data-ru="В каждом направлении собраны статистические показатели, документы и лучшие практики.">Har bir yo'nalishda statistik ko'rsatkichlar, hujjatlar va amaliy tajribalar to'plangan.</p>
+      </div>
+      <div id="home-themes" class="th-themes" translate="no"></div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var T = [['pest-disease','Zararkunanda va kasalliklar','Pest and Disease Management','Борьба с вредителями и болезнями'],
+        ['crop-production','O\'simlikshunoslik','Crop Production','Растениеводство'],['water-management','Suv boshqaruvi','Water Management','Управление водными ресурсами'],
+        ['livestock-rangelands','Chorvachilik va yaylovlar','Livestock and Rangelands','Животноводство и пастбища'],['climate-adaptation','Iqlimga moslashuv','Climate Adaptation','Адаптация к изменению климата'],
+        ['renewable-energy','Qayta tiklanuvchi energiya','Renewable Energy','Возобновляемая энергия'],['food-systems','Oziq-ovqat tizimlari','Food Systems and Value Chains','Продовольственные системы и цепочки создания стоимости'],
+        ['green-skills','Yashil ko\'nikmalar akademiyasi','Green Skills Academy','Академия зелёных навыков'],['digital-agri-ai','Raqamli qishloq xo\'jaligi va AI','Digital Agriculture and AI','Цифровое сельское хозяйство и ИИ']];
+      var box = document.getElementById('home-themes');
+      function draw() {
+        var l = localStorage.getItem('rcga_lang') || 'uz', i = l === 'en' ? 2 : l === 'ru' ? 3 : 1;
+        box.innerHTML = T.map(function (x, n) { return '<a class="th-theme" href="theme.html?t=' + x[0] + '"><span class="n">' + (n + 1) + '.</span><span class="t">' + x[i] + '</span></a>'; }).join('');
+      }
+      draw(); window.addEventListener('languageChanged', draw);
+    })();
+  </script>
+
   <!-- INDEX BLOCK: Table of contents -->
   <section class="section">
     <div class="container-wide">

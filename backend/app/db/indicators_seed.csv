@@ -1,0 +1,87 @@
+﻿theme,code,name_en,name_ru,name_uz,unit,data_type,frequency,sort_order
+pest-disease,PEST-01,Area of agricultural land affected by major crop pests and diseases,"Площадь сельхозугодий, поражённых основными вредителями и болезнями сельскохозяйственных культур",Asosiy ekin zararkunandalari va kasalliklari bilan zararlangan qishloq xo'jaligi yerlari maydoni,ha,number,annual,1
+pest-disease,PEST-02,Share of cultivated land affected by pests and diseases,"Доля обрабатываемых земель, поражённых вредителями и болезнями",Zararkunanda va kasalliklar bilan zararlangan ekin maydonlari ulushi,%,percent,annual,2
+pest-disease,PEST-03,Estimated annual crop losses attributed to pests and diseases,Оценка ежегодных потерь урожая от вредителей и болезней,Zararkunanda va kasalliklardan yillik hosil yo'qotishlari bahosi,t or %,number,annual,3
+pest-disease,PEST-04,Quantity of pesticides used in agriculture,Объём применяемых в сельском хозяйстве пестицидов,Qishloq xo'jaligida qo'llanilgan pestitsidlar miqdori,t,number,annual,4
+pest-disease,PEST-05,Pesticide use per hectare of cropland,Применение пестицидов на гектар пашни,Ekin maydonining bir gektariga pestitsid sarfi,kg/ha,number,annual,5
+pest-disease,PEST-06,Area treated with pesticides,"Площадь, обработанная пестицидами",Pestitsidlar bilan ishlov berilgan maydon,ha,number,annual,6
+pest-disease,PEST-07,Area under integrated pest management (IPM) practices,Площадь с применением интегрированной защиты растений (ИЗР),Integratsiyalashgan zararkunandalarga qarshi kurash (IPM) qo'llanilgan maydon,ha,number,annual,7
+pest-disease,PEST-08,Number of officially reported outbreaks of major crop pests and diseases,Число официально зарегистрированных вспышек основных вредителей и болезней,Asosiy zararkunanda va kasalliklarning rasman qayd etilgan avj olish holatlari soni,number,integer,annual,8
+pest-disease,PEST-09,Number of registered biological pest-control products,Число зарегистрированных биологических средств защиты растений,Ro'yxatdan o'tgan biologik himoya vositalari soni,number,integer,annual,9
+crop-production,CROP-01,Total agricultural land,Общая площадь сельскохозяйственных земель,Qishloq xo'jaligi yerlarining umumiy maydoni,thousand ha,number,annual,1
+crop-production,CROP-02,Total arable land,Общая площадь пашни,Haydaladigan yerlarning umumiy maydoni,thousand ha,number,annual,2
+crop-production,CROP-03,Total area under permanent crops,Общая площадь многолетних насаждений,Ko'p yillik ekinlar ostidagi umumiy maydon,thousand ha,number,annual,3
+crop-production,CROP-04,Total harvested area by major crop,Общая убранная площадь по основным культурам,Asosiy ekinlar bo'yicha yig'ib olingan umumiy maydon,ha,number,annual,4
+crop-production,CROP-05,Production volume of major agricultural crops,Объём производства основных сельскохозяйственных культур,Asosiy qishloq xo'jaligi ekinlarini ishlab chiqarish hajmi,t,number,annual,5
+crop-production,CROP-06,Average yield of major agricultural crops,Средняя урожайность основных сельскохозяйственных культур,Asosiy qishloq xo'jaligi ekinlarining o'rtacha hosildorligi,t/ha,number,annual,6
+crop-production,CROP-07,Share of agriculture in national GDP,Доля сельского хозяйства в ВВП страны,Qishloq xo'jaligining mamlakat YaIMdagi ulushi,%,percent,annual,7
+crop-production,CROP-08,Mineral fertilizer consumption,Потребление минеральных удобрений,Mineral o'g'itlar iste'moli,t,number,annual,8
+crop-production,CROP-09,Fertilizer application per hectare of cropland,Внесение удобрений на гектар пашни,Ekin maydonining bir gektariga o'g'it solish,kg/ha,number,annual,9
+crop-production,CROP-10,Area under organic agricultural production,Площадь органического сельскохозяйственного производства,Organik qishloq xo'jaligi ishlab chiqarish maydoni,ha,number,annual,10
+crop-production,CROP-11,Share of organic agricultural land in total agricultural land,Доля органических земель в общей площади сельхозугодий,Organik yerlarning qishloq xo'jaligi yerlari umumiy maydonidagi ulushi,%,percent,annual,11
+crop-production,CROP-12,Area cultivated under protected agriculture (greenhouses),Площадь защищённого грунта (теплиц),Himoyalangan tuproq (issiqxonalar) maydoni,ha,number,annual,12
+crop-production,CROP-13,Agricultural labor productivity,Производительность труда в сельском хозяйстве,Qishloq xo'jaligida mehnat unumdorligi,value added per worker,number,annual,13
+water-management,WATER-01,Total annual freshwater withdrawals,Общий годовой забор пресной воды,Chuchuk suvning yillik umumiy olinishi,million m³,number,annual,1
+water-management,WATER-02,Annual agricultural freshwater withdrawals,Годовой забор пресной воды в сельском хозяйстве,Qishloq xo'jaligida chuchuk suvning yillik olinishi,million m³,number,annual,2
+water-management,WATER-03,Share of agriculture in total freshwater withdrawals,Доля сельского хозяйства в общем заборе пресной воды,Qishloq xo'jaligining chuchuk suv umumiy olinishidagi ulushi,%,percent,annual,3
+water-management,WATER-04,Total area equipped for irrigation,"Общая площадь, оборудованная для орошения",Sug'orish uchun jihozlangan umumiy maydon,thousand ha,number,annual,4
+water-management,WATER-05,Area actually irrigated,Фактически орошаемая площадь,Haqiqatda sug'orilgan maydon,thousand ha,number,annual,5
+water-management,WATER-06,Share of irrigated land in total cultivated land,Доля орошаемых земель в общей обрабатываемой площади,Sug'oriladigan yerlarning umumiy ekin maydonidagi ulushi,%,percent,annual,6
+water-management,WATER-07,Area equipped with drip irrigation,"Площадь, оборудованная капельным орошением",Tomchilatib sug'orish tizimi o'rnatilgan maydon,ha,number,annual,7
+water-management,WATER-08,Area equipped with sprinkler irrigation,"Площадь, оборудованная дождевальным орошением",Yomg'irlatib sug'orish tizimi o'rnatilgan maydon,ha,number,annual,8
+water-management,WATER-09,Share of agricultural land equipped with water-saving irrigation technologies,Доля сельхозугодий с водосберегающими технологиями орошения,Suv tejovchi sug'orish texnologiyalari joriy etilgan qishloq xo'jaligi yerlari ulushi,%,percent,annual,9
+water-management,WATER-10,Water productivity in agriculture,Водная продуктивность в сельском хозяйстве,Qishloq xo'jaligida suv unumdorligi,USD/m³,number,annual,10
+water-management,WATER-11,Area of agricultural land affected by salinization,"Площадь сельхозугодий, подверженных засолению",Sho'rlanishga uchragan qishloq xo'jaligi yerlari maydoni,ha,number,annual,11
+water-management,WATER-12,Share of agricultural land affected by water scarcity or drought,"Доля сельхозугодий, затронутых нехваткой воды или засухой",Suv tanqisligi yoki qurg'oqchilikdan zarar ko'rgan qishloq xo'jaligi yerlari ulushi,%,percent,annual,12
+livestock-rangelands,LIVE-01,Total livestock population by animal type,Поголовье скота по видам животных,Chorva mollari soni (hayvon turlari bo'yicha),thousand heads,number,annual,1
+livestock-rangelands,LIVE-02,Annual production of meat,Годовое производство мяса,Yillik go'sht ishlab chiqarish,thousand t,number,annual,2
+livestock-rangelands,LIVE-03,Annual production of milk,Годовое производство молока,Yillik sut ishlab chiqarish,thousand t,number,annual,3
+livestock-rangelands,LIVE-04,Annual production of eggs,Годовое производство яиц,Yillik tuxum ishlab chiqarish,million units,number,annual,4
+livestock-rangelands,LIVE-05,Average milk yield per dairy animal,Средний удой на одно молочное животное,Bitta sut beruvchi hayvondan o'rtacha sut mahsuldorligi,kg/animal/year,number,annual,5
+livestock-rangelands,LIVE-06,Total area of permanent meadows and pastures,Общая площадь постоянных лугов и пастбищ,Doimiy o'tloq va yaylovlarning umumiy maydoni,thousand ha,number,annual,6
+livestock-rangelands,LIVE-07,Share of pastures in total agricultural land,Доля пастбищ в общей площади сельхозугодий,Yaylovlarning qishloq xo'jaligi yerlari umumiy maydonidagi ulushi,%,percent,annual,7
+livestock-rangelands,LIVE-08,Area of degraded pasture and rangeland,Площадь деградированных пастбищ и рангландов,Degradatsiyaga uchragan yaylov va tabiiy o'tloqlar maydoni,thousand ha,number,annual,8
+livestock-rangelands,LIVE-09,Share of degraded pasture and rangeland,Доля деградированных пастбищ и рангландов,Degradatsiyaga uchragan yaylov va tabiiy o'tloqlar ulushi,%,percent,annual,9
+livestock-rangelands,LIVE-10,Area of restored or rehabilitated pastures,Площадь восстановленных или реабилитированных пастбищ,Tiklangan yoki sog'lomlashtirilgan yaylovlar maydoni,ha,number,annual,10
+livestock-rangelands,LIVE-11,Livestock density on grazing land,Плотность поголовья на пастбищах,Yaylovlarda chorva zichligi,LU/ha,number,annual,11
+livestock-rangelands,LIVE-12,Greenhouse gas emissions from livestock production,Выбросы парниковых газов от животноводства,Chorvachilikdan issiqxona gazlari emissiyasi,thousand tCO₂e,number,annual,12
+livestock-rangelands,LIVE-13,Share of livestock in total agricultural greenhouse gas emissions,Доля животноводства в общих выбросах парниковых газов сельского хозяйства,Chorvachilikning qishloq xo'jaligi umumiy issiqxona gazlari emissiyasidagi ulushi,%,percent,annual,13
+climate-adaptation,CLIM-01,Average annual temperature,Среднегодовая температура,O'rtacha yillik harorat,°C,number,annual,1
+climate-adaptation,CLIM-02,Annual precipitation,Годовое количество осадков,Yillik yog'ingarchilik miqdori,mm,number,annual,2
+climate-adaptation,CLIM-03,Annual temperature anomaly relative to a defined baseline,Годовая аномалия температуры относительно базового периода,Yillik haroratning bazaviy davrga nisbatan og'ishi,°C,number,annual,3
+climate-adaptation,CLIM-04,Annual precipitation anomaly relative to a defined baseline,Годовая аномалия осадков относительно базового периода,Yillik yog'ingarchilikning bazaviy davrga nisbatan og'ishi,%,number,annual,4
+climate-adaptation,CLIM-05,Number of drought events affecting agriculture,"Число засух, повлиявших на сельское хозяйство",Qishloq xo'jaligiga ta'sir qilgan qurg'oqchilik holatlari soni,number,integer,annual,5
+climate-adaptation,CLIM-06,Number of floods and other extreme weather events affecting agriculture,"Число наводнений и других экстремальных погодных явлений, повлиявших на сельское хозяйство",Qishloq xo'jaligiga ta'sir qilgan toshqin va boshqa ekstremal ob-havo hodisalari soni,number,integer,annual,6
+climate-adaptation,CLIM-07,Agricultural land affected by drought,"Сельхозугодья, пострадавшие от засухи",Qurg'oqchilikdan zarar ko'rgan qishloq xo'jaligi yerlari,ha,number,annual,7
+climate-adaptation,CLIM-08,Estimated economic losses in agriculture caused by climate-related disasters,Оценка экономических потерь сельского хозяйства от климатических бедствий,Iqlim bilan bog'liq ofatlardan qishloq xo'jaligining iqtisodiy yo'qotishlari bahosi,national currency or USD,number,annual,8
+climate-adaptation,CLIM-09,Greenhouse gas emissions from agriculture,Выбросы парниковых газов сельского хозяйства,Qishloq xo'jaligidan issiqxona gazlari emissiyasi,thousand tCO₂e,number,annual,9
+climate-adaptation,CLIM-10,Share of agriculture in national greenhouse gas emissions,Доля сельского хозяйства в национальных выбросах парниковых газов,Qishloq xo'jaligining milliy issiqxona gazlari emissiyasidagi ulushi,%,percent,annual,10
+climate-adaptation,CLIM-11,Public expenditure on climate adaptation in agriculture,Государственные расходы на адаптацию к изменению климата в сельском хозяйстве,Qishloq xo'jaligida iqlim o'zgarishiga moslashishga davlat xarajatlari,national currency or USD,number,annual,11
+climate-adaptation,CLIM-12,Share of agricultural land under officially recognized climate-smart practices,Доля сельхозугодий с официально признанными климатически оптимальными практиками,Rasman tan olingan iqlimga mos amaliyotlar qo'llanilgan qishloq xo'jaligi yerlari ulushi,%,percent,annual,12
+climate-adaptation,CLIM-13,Number of agricultural climate adaptation projects supported by public funding,"Число проектов адаптации сельского хозяйства к изменению климата, поддержанных госфинансированием",Davlat mablag'i bilan qo'llab-quvvatlangan qishloq xo'jaligining iqlimga moslashish loyihalari soni,number,integer,annual,13
+renewable-energy,ENERGY-01,Total installed renewable electricity generation capacity,Общая установленная мощность генерации возобновляемой электроэнергии,Qayta tiklanuvchi elektr energiyasi ishlab chiqarishning umumiy o'rnatilgan quvvati,MW,number,annual,1
+renewable-energy,ENERGY-02,Share of renewable energy in total electricity generation,Доля ВИЭ в общем производстве электроэнергии,Qayta tiklanuvchi energiyaning elektr energiyasi umumiy ishlab chiqarishdagi ulushi,%,percent,annual,2
+renewable-energy,ENERGY-03,Electricity generation from solar energy,Выработка электроэнергии солнечными станциями,Quyosh energiyasidan elektr ishlab chiqarish,GWh,number,annual,3
+renewable-energy,ENERGY-04,Electricity generation from wind energy,Выработка электроэнергии ветровыми станциями,Shamol energiyasidan elektr ishlab chiqarish,GWh,number,annual,4
+renewable-energy,ENERGY-05,Electricity generation from hydropower,Выработка электроэнергии гидроэлектростанциями,Gidroenergiyadan elektr ishlab chiqarish,GWh,number,annual,5
+renewable-energy,ENERGY-06,Electricity generation from biomass and biogas,Выработка электроэнергии из биомассы и биогаза,Biomassa va biogazdan elektr ishlab chiqarish,GWh,number,annual,6
+renewable-energy,ENERGY-07,Total energy consumption in agriculture,Общее потребление энергии в сельском хозяйстве,Qishloq xo'jaligida umumiy energiya iste'moli,TJ or GWh,number,annual,7
+renewable-energy,ENERGY-08,Share of renewable energy in agricultural energy consumption,Доля ВИЭ в потреблении энергии в сельском хозяйстве,Qayta tiklanuvchi energiyaning qishloq xo'jaligi energiya iste'molidagi ulushi,%,percent,annual,8
+renewable-energy,ENERGY-09,Number of solar-powered irrigation systems installed,Число установленных систем орошения на солнечной энергии,O'rnatilgan quyosh energiyasida ishlovchi sug'orish tizimlari soni,number,integer,annual,9
+renewable-energy,ENERGY-10,Installed capacity of renewable energy systems used in agriculture,"Установленная мощность систем ВИЭ, используемых в сельском хозяйстве",Qishloq xo'jaligida qo'llaniladigan qayta tiklanuvchi energiya tizimlarining o'rnatilgan quvvati,MW,number,annual,10
+renewable-energy,ENERGY-11,Number of operational agricultural biogas facilities,Число действующих сельскохозяйственных биогазовых установок,Faoliyat ko'rsatayotgan qishloq xo'jaligi biogaz qurilmalari soni,number,integer,annual,11
+food-systems,FOOD-01,"Agriculture, forestry, and fishing value added","Добавленная стоимость сельского, лесного и рыбного хозяйства","Qishloq, o'rmon va baliq xo'jaligining qo'shilgan qiymati",national currency or USD,number,annual,1
+food-systems,FOOD-02,"Share of agriculture, forestry, and fishing in GDP","Доля сельского, лесного и рыбного хозяйства в ВВП","Qishloq, o'rmon va baliq xo'jaligining YaIMdagi ulushi",%,percent,annual,2
+food-systems,FOOD-03,Food manufacturing value added,Добавленная стоимость пищевой промышленности,Oziq-ovqat sanoatining qo'shilgan qiymati,national currency or USD,number,annual,3
+food-systems,FOOD-04,Share of food manufacturing in total manufacturing value added,Доля пищевой промышленности в добавленной стоимости обрабатывающей промышленности,Oziq-ovqat sanoatining qayta ishlash sanoati qo'shilgan qiymatidagi ulushi,%,percent,annual,4
+food-systems,FOOD-05,Employment in agriculture,Занятость в сельском хозяйстве,Qishloq xo'jaligida bandlik,thousand persons,number,annual,5
+food-systems,FOOD-06,Share of agricultural employment in total employment,Доля занятых в сельском хозяйстве в общей занятости,Qishloq xo'jaligida band bo'lganlarning umumiy bandlikdagi ulushi,%,percent,annual,6
+food-systems,FOOD-07,Employment in food manufacturing,Занятость в пищевой промышленности,Oziq-ovqat sanoatida bandlik,thousand persons,number,annual,7
+food-systems,FOOD-08,Value of agricultural and food exports,Стоимость экспорта сельскохозяйственной и пищевой продукции,Qishloq xo'jaligi va oziq-ovqat mahsulotlari eksporti qiymati,USD,number,annual,8
+food-systems,FOOD-09,Value of agricultural and food imports,Стоимость импорта сельскохозяйственной и пищевой продукции,Qishloq xo'jaligi va oziq-ovqat mahsulotlari importi qiymati,USD,number,annual,9
+food-systems,FOOD-10,Agricultural producer price index,Индекс цен производителей сельскохозяйственной продукции,Qishloq xo'jaligi ishlab chiqaruvchilari narxlari indeksi,Index,number,annual,10
+food-systems,FOOD-11,Food consumer price index,Индекс потребительских цен на продукты питания,Oziq-ovqat iste'mol narxlari indeksi,Index,number,annual,11
+food-systems,FOOD-12,"Food loss during production, storage, and transportation","Потери продовольствия при производстве, хранении и транспортировке","Ishlab chiqarish, saqlash va tashish jarayonida oziq-ovqat yo'qotilishi",t or %,number,annual,12
+food-systems,FOOD-13,Number of registered food processing enterprises,Число зарегистрированных предприятий пищевой переработки,Ro'yxatdan o'tgan oziq-ovqat qayta ishlash korxonalari soni,number,integer,annual,13
+food-systems,FOOD-14,Number of registered agricultural cooperatives,Число зарегистрированных сельскохозяйственных кооперативов,Ro'yxatdan o'tgan qishloq xo'jaligi kooperativlari soni,number,integer,annual,14
+food-systems,FOOD-15,Share of women in agricultural employment,Доля женщин в занятости в сельском хозяйстве,Qishloq xo'jaligida band ayollar ulushi,%,percent,annual,15

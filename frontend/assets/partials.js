@@ -8,7 +8,26 @@ if (typeof document !== 'undefined' && !window.RCGA_I18N && !window._rcgaI18nScr
   document.head.appendChild(script);
 }
 
+if (typeof document !== 'undefined' && !document.querySelector('link[href$="assets/repo.css"]')) {
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'assets/repo.css';
+  document.head.appendChild(css);
+}
+
 (function() {
+  const THEMES = [
+    { slug: 'pest-disease', uz: "Zararkunandalar va kasalliklarni boshqarish", en: 'Pest and Disease Management', ru: 'Борьба с вредителями и болезнями' },
+    { slug: 'crop-production', uz: 'Ekin yetishtirish', en: 'Crop Production', ru: 'Растениеводство' },
+    { slug: 'water-management', uz: 'Suv resurslarini boshqarish', en: 'Water Management', ru: 'Управление водными ресурсами' },
+    { slug: 'livestock-rangelands', uz: 'Chorvachilik va yaylovlar', en: 'Livestock and Rangelands', ru: 'Животноводство и пастбища' },
+    { slug: 'climate-adaptation', uz: "Iqlim o'zgarishiga moslashish", en: 'Climate Adaptation', ru: 'Адаптация к изменению климата' },
+    { slug: 'renewable-energy', uz: 'Qayta tiklanuvchi energiya', en: 'Renewable Energy', ru: 'Возобновляемая энергия' },
+    { slug: 'food-systems', uz: 'Oziq-ovqat tizimlari va qiymat zanjirlari', en: 'Food Systems and Value Chains', ru: 'Продовольственные системы и цепочки создания стоимости' },
+    { slug: 'green-skills', uz: "Yashil ko'nikmalar akademiyasi", en: 'Green Skills Academy', ru: 'Академия зелёных навыков' },
+    { slug: 'digital-agri-ai', uz: "Raqamli qishloq xo'jaligi va sun'iy intellekt", en: 'Digital Agriculture and AI', ru: 'Цифровое сельское хозяйство и ИИ' },
+  ];
+
   function getStoredUser() {
     try {
       const user = localStorage.getItem('rcga_user');
@@ -21,9 +40,19 @@ if (typeof document !== 'undefined' && !window.RCGA_I18N && !window._rcgaI18nScr
     const roleNorm = user && user.role ? String(user.role).toUpperCase().replace(/\s+/g, '').replace(/_/g, '') : '';
     const isAdmin = roleNorm === 'SUPERADMIN' || roleNorm === 'MODERATOR' || roleNorm === 'CONTENTEDITOR';
 
+    const isContributor = isAdmin || roleNorm === 'UNIVERSITY' || roleNorm === 'RESEARCHER';
+
     const links = [
       { id: 'home', label_uz: 'Bosh sahifa', label_en: 'Home', label_ru: 'Главная', href: 'index.html' },
       { id: 'about', label_uz: 'RCGA Haqida', label_en: 'About', label_ru: 'О нас', href: 'about.html' },
+      { id: 'themes', label_uz: "Yo'nalishlar", label_en: 'Themes', label_ru: 'Направления', sub: THEMES.map(t => ({
+          id: t.slug, label_uz: t.uz, label_en: t.en, label_ru: t.ru, href: 'theme.html?t=' + t.slug })) },
+      { id: 'hub', label_uz: 'Bilimlar markazi', label_en: 'Knowledge Hub', label_ru: 'Центр знаний', sub: [
+          { id: 'library', label_uz: 'Elektron kutubxona', label_en: 'Digital Library', label_ru: 'Электронная библиотека', href: 'library.html' },
+          { id: 'services', label_uz: 'Xizmatlar', label_en: 'Services', label_ru: 'Услуги', href: 'services.html' },
+          { id: 'startups', label_uz: 'Talabalar startaplari', label_en: "Students' Start-ups", label_ru: 'Студенческие стартапы', href: 'startups.html' },
+          { id: 'policy', label_uz: 'Siyosat, standartlar va moliyalashtirish', label_en: 'Policy, Standards and Finance', label_ru: 'Политика, стандарты и финансирование', href: 'policy.html' },
+        ] },
       { id: 'publications', label_uz: 'Nashrlar', label_en: 'Publications', label_ru: 'Публикации', href: 'publications.html' },
       { id: 'news', label_uz: 'Yangiliklar', label_en: 'News', label_ru: 'Новости', href: 'news.html' },
       { id: 'events', label_uz: 'Tadbirlar', label_en: 'Events', label_ru: 'События', href: 'events.html' },
@@ -32,16 +61,31 @@ if (typeof document !== 'undefined' && !window.RCGA_I18N && !window._rcgaI18nScr
       { id: 'chat', label_uz: 'Chat', label_en: 'Chat', label_ru: 'Чат', href: 'chat.html' },
     ];
 
+    if (isContributor) {
+      links.push({ id: 'cabinet', label_uz: 'Kabinet', label_en: 'Cabinet', label_ru: 'Кабинет', href: 'cabinet.html' });
+    }
     if (isAdmin) {
       links.push({ id: 'admin', label_uz: '👑 Admin Panel', label_en: '👑 Admin Panel', label_ru: '👑 Панель админа', href: 'admin.html' });
     }
+
+    const labelAttrs = l => `data-uz="${l.label_uz}" data-en="${l.label_en}" data-ru="${l.label_ru}"`;
+    const linkHTML = l => {
+      if (l.sub) {
+        const isActive = l.id === active || l.sub.some(x => x.id === active) || (l.id === 'themes' && active === 'themes');
+        return `<li class="has-sub">
+          <button type="button" class="nav-trigger ${isActive ? 'active' : ''}" aria-haspopup="true" aria-expanded="false" ${labelAttrs(l)}>${l.label_uz}</button>
+          <ul class="nav-sub">${l.sub.map(x => `<li><a href="${x.href}" class="${active === x.id ? 'active' : ''}" ${labelAttrs(x)}>${x.label_uz}</a></li>`).join('')}</ul>
+        </li>`;
+      }
+      return `<li><a href="${l.href}" class="${active === l.id ? 'active' : ''}" ${labelAttrs(l)}>${l.label_uz}</a></li>`;
+    };
 
     let authBtnHTML = `<a href="login.html" class="btn btn-primary btn-sm" data-uz="Kirish" data-ru="Войти" data-en="Login">Kirish</a>`;
     if (user) {
       authBtnHTML = `
         <div style="display: flex; align-items: center; gap: 10px;">
           <span style="font-size: 13px; font-weight: 600; color: ${darkHero ? '#fff' : 'var(--ink-900)'};">${user.full_name || user.email} (${user.role})</span>
-          <button onclick="localStorage.removeItem('rcga_token'); localStorage.removeItem('rcga_user'); window.location.reload();" class="btn btn-outline btn-sm" style="padding: 6px 12px; font-size: 12px;" data-uz="Chiqish" data-ru="Выход" data-en="Logout">Chiqish</button>
+          <button onclick="localStorage.removeItem('rcga_token'); localStorage.removeItem('rcga_refresh'); localStorage.removeItem('rcga_user'); window.location.reload();" class="btn btn-outline btn-sm" style="padding: 6px 12px; font-size: 12px;" data-uz="Chiqish" data-ru="Выход" data-en="Logout">Chiqish</button>
         </div>
       `;
     }
@@ -57,9 +101,7 @@ if (typeof document !== 'undefined' && !window.RCGA_I18N && !window._rcgaI18nScr
             </span>
           </a>
           <ul class="nav-links">
-            ${links.map(l => `
-              <li><a href="${l.href}" class="${active === l.id ? 'active' : ''}" data-uz="${l.label_uz}" data-en="${l.label_en}" data-ru="${l.label_ru}">${l.label_uz}</a></li>
-            `).join('')}
+            ${links.map(linkHTML).join('')}
           </ul>
           <div class="nav-right">
             <div class="lang-selector-group">
@@ -86,6 +128,7 @@ if (typeof document !== 'undefined' && !window.RCGA_I18N && !window._rcgaI18nScr
               </div>
             </div>
             ${authBtnHTML}
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
           </div>
         </div>
       </nav>
@@ -115,6 +158,10 @@ if (typeof document !== 'undefined' && !window.RCGA_I18N && !window._rcgaI18nScr
               <h5 data-uz="Platforma" data-ru="Платформа" data-en="Platform">Platforma</h5>
               <ul>
                 <li><a href="index.html" data-uz="Bosh sahifa" data-ru="Главная" data-en="Home">Bosh sahifa</a></li>
+                <li><a href="library.html" data-uz="Elektron kutubxona" data-ru="Электронная библиотека" data-en="Digital Library">Elektron kutubxona</a></li>
+                <li><a href="services.html" data-uz="Xizmatlar" data-ru="Услуги" data-en="Services">Xizmatlar</a></li>
+                <li><a href="startups.html" data-uz="Talabalar startaplari" data-ru="Студенческие стартапы" data-en="Students' Start-ups">Talabalar startaplari</a></li>
+                <li><a href="policy.html" data-uz="Siyosat va moliyalashtirish" data-ru="Политика и финансирование" data-en="Policy and Finance">Siyosat va moliyalashtirish</a></li>
                 <li><a href="publications.html" data-uz="Ilmiy nashrlar" data-ru="Публикации" data-en="Publications">Ilmiy nashrlar</a></li>
                 <li><a href="events.html" data-uz="Tadbirlar" data-ru="События" data-en="Events">Tadbirlar</a></li>
                 <li><a href="news.html" data-uz="Yangiliklar" data-ru="Новости" data-en="News">Yangiliklar</a></li>
@@ -159,6 +206,27 @@ if (typeof document !== 'undefined' && !window.RCGA_I18N && !window._rcgaI18nScr
   const footerMount = document.getElementById('footer-mount');
   if (navMount) navMount.outerHTML = navHTML(active, dark);
   if (footerMount) footerMount.outerHTML = footerHTML();
+
+  // Dropdowns (touch / click) and mobile burger
+  const navEl = document.querySelector('nav.nav');
+  if (navEl) {
+    navEl.querySelectorAll('.has-sub > .nav-trigger').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const li = btn.parentElement, open = !li.classList.contains('open');
+        navEl.querySelectorAll('.has-sub.open').forEach(x => { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
+        li.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+    document.addEventListener('click', () => navEl.querySelectorAll('.has-sub.open').forEach(x => x.classList.remove('open')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') navEl.classList.remove('menu-open'); });
+    const burger = navEl.querySelector('.nav-burger');
+    if (burger) burger.addEventListener('click', () => {
+      const open = navEl.classList.toggle('menu-open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+  }
 
   // Load floating chatbot widget on all pages except full-screen chat.html
   if (active !== 'chat') {

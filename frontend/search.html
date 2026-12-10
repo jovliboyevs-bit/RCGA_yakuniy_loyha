@@ -31,8 +31,8 @@
 
     <div class="search-bar reveal" style="margin-top: 48px; padding: 24px 32px;">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input type="text" data-uz="Masalan: 'paxta hosildorligi', 'tuproq sho'rlanishi', 'Sentinel-2'..." data-en="E.g., 'cotton yield', 'soil salinity', 'Sentinel-2'..." data-ru="Например: 'урожайность хлопка', 'засоление почв', 'Sentinel-2'..." placeholder="Masalan: 'paxta hosildorligi', 'tuproq sho'rlanishi', 'Sentinel-2'..." style="font-size: 18px;" value="suv resurslari boshqaruvi"/>
-      <button class="btn btn-primary" data-uz="Qidirish" data-en="Search" data-ru="Поиск">Qidirish</button>
+      <input type="text" data-uz="Masalan: 'paxta hosildorligi', 'tuproq sho'rlanishi', 'Sentinel-2'..." data-en="E.g., 'cotton yield', 'soil salinity', 'Sentinel-2'..." data-ru="Например: 'урожайность хлопка', 'засоление почв', 'Sentinel-2'..." placeholder="Masalan: 'paxta hosildorligi', 'tuproq sho'rlanishi', 'Sentinel-2'..." style="font-size: 18px;" value=""/>
+      <button class="btn btn-primary" id="s-go" data-uz="Qidirish" data-en="Search" data-ru="Поиск">Qidirish</button>
     </div>
 
     <div style="margin-top: 24px; font-size: 13px; color: var(--ink-500);">
@@ -49,147 +49,13 @@
 <section class="section-sm">
   <div class="container-wide" style="display: grid; grid-template-columns: 260px 1fr; gap: 64px; align-items: start;">
 
-    <!-- SIDEBAR FILTERS -->
     <aside style="position: sticky; top: 100px;">
-      <div class="eyebrow" style="margin-bottom: 20px;" data-uz="Filtrlar" data-en="Filters" data-ru="Фильтры">Filtrlar</div>
-
-      <div style="padding: 20px 0; border-bottom: 1px solid var(--ink-200);">
-        <h5 style="font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-700); margin-bottom: 14px; font-weight: 700;" data-uz="Kontent turi" data-en="Content Type" data-ru="Тип контента">Kontent turi</h5>
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" checked style="accent-color: var(--green-700);"/> <span data-uz="Nashrlar" data-en="Publications" data-ru="Публикации">Nashrlar</span> <span style="color: var(--ink-400); margin-left: auto;">147</span></label>
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" checked style="accent-color: var(--green-700);"/> <span data-uz="Tadbirlar" data-en="Events" data-ru="События">Tadbirlar</span> <span style="color: var(--ink-400); margin-left: auto;">28</span></label>
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" checked style="accent-color: var(--green-700);"/> <span data-uz="Yangiliklar" data-en="News" data-ru="Новости">Yangiliklar</span> <span style="color: var(--ink-400); margin-left: auto;">42</span></label>
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" style="accent-color: var(--green-700);"/> <span data-uz="Muassasalar" data-en="Institutions" data-ru="Институты">Muassasalar</span> <span style="color: var(--ink-400); margin-left: auto;">12</span></label>
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" style="accent-color: var(--green-700);"/> <span data-uz="Mualliflar" data-en="Authors" data-ru="Авторы">Mualliflar</span> <span style="color: var(--ink-400); margin-left: auto;">31</span></label>
-        </div>
-      </div>
-
-      <div style="padding: 20px 0; border-bottom: 1px solid var(--ink-200);">
-        <h5 style="font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-700); margin-bottom: 14px; font-weight: 700;" data-uz="Mavzu" data-en="Topic" data-ru="Тема">Mavzu</h5>
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" checked style="accent-color: var(--green-700);"/> <span data-uz="Iqlim va suv" data-en="Climate & Water" data-ru="Климат и вода">Iqlim va suv</span></label>
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" style="accent-color: var(--green-700);"/> <span data-uz="Tuproq va o'g'it" data-en="Soil & Fertilizer" data-ru="Почва и удобрения">Tuproq va o'g'it</span></label>
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" style="accent-color: var(--green-700);"/> <span data-uz="Seleksiya" data-en="Plant Breeding" data-ru="Селекция">Seleksiya</span></label>
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" style="accent-color: var(--green-700);"/> <span data-uz="Raqamli agrosanoat" data-en="Digital Agri" data-ru="Цифровой агробизнес">Raqamli agrosanoat</span></label>
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" style="accent-color: var(--green-700);"/> <span data-uz="Siyosat tahlili" data-en="Policy Analysis" data-ru="Анализ политики">Siyosat tahlili</span></label>
-        </div>
-      </div>
-
-      <div style="padding: 20px 0; border-bottom: 1px solid var(--ink-200);">
-        <h5 style="font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-700); margin-bottom: 14px; font-weight: 700;" data-uz="Mamlakat" data-en="Country" data-ru="Страна">Mamlakat</h5>
-        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-          <button class="filter-chip" style="padding: 6px 12px; font-size: 12px;">UZ</button>
-          <button class="filter-chip" style="padding: 6px 12px; font-size: 12px;">KZ</button>
-          <button class="filter-chip" style="padding: 6px 12px; font-size: 12px;">KG</button>
-          <button class="filter-chip" style="padding: 6px 12px; font-size: 12px;">TJ</button>
-          <button class="filter-chip" style="padding: 6px 12px; font-size: 12px;">TM</button>
-          <button class="filter-chip" style="padding: 6px 12px; font-size: 12px;">AF</button>
-          <button class="filter-chip" style="padding: 6px 12px; font-size: 12px;">AZ</button>
-          <button class="filter-chip" style="padding: 6px 12px; font-size: 12px;">MN</button>
-        </div>
-      </div>
-
-      <div style="padding: 20px 0;">
-        <h5 style="font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-700); margin-bottom: 14px; font-weight: 700;" data-uz="Yil" data-en="Year" data-ru="Год">Yil</h5>
-        <div style="display: flex; align-items: center; gap: 8px; font-size: 14px;">
-          <input type="number" value="2020" style="width: 80px; padding: 8px 10px; border: 1px solid var(--ink-200); font-family: inherit;"/>
-          <span style="color: var(--ink-500);">—</span>
-          <input type="number" value="2026" style="width: 80px; padding: 8px 10px; border: 1px solid var(--ink-200); font-family: inherit;"/>
-        </div>
-      </div>
-
-      <button class="btn btn-outline btn-sm" style="width: 100%; margin-top: 12px;" data-uz="Tozalash" data-en="Clear filters" data-ru="Очистить">Tozalash</button>
+      <h4 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500);margin-bottom:16px" data-uz="Turi bo'yicha" data-en="By type" data-ru="По типу">Turi bo'yicha</h4>
+      <div id="s-types" style="display:flex;flex-direction:column;gap:12px" translate="no"></div>
     </aside>
-
-    <!-- RESULTS LIST -->
     <main>
-      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid var(--ink-200); margin-bottom: 32px;">
-        <div>
-          <strong style="font-size: 17px;" data-uz="217 natija" data-en="217 results" data-ru="217 результатов">217 natija</strong>
-          <span style="color: var(--ink-500); font-size: 14px; margin-left: 12px;">
-            <span data-uz="&quot;suv resurslari boshqaruvi&quot; uchun" data-en="for &quot;water resources management&quot;" data-ru="по запросу &quot;управление водными ресурсами&quot;">"suv resurslari boshqaruvi" uchun</span>
-          </span>
-        </div>
-        <select style="padding: 10px 16px; border: 1px solid var(--ink-200); font-family: inherit; font-size: 14px;">
-          <option data-uz="Eng dolzarb" data-en="Most relevant" data-ru="По актуальности">Eng dolzarb</option>
-          <option data-uz="Yangi → eski" data-en="Newest first" data-ru="Сначала новые">Yangi → eski</option>
-          <option data-uz="Eski → yangi" data-en="Oldest first" data-ru="Сначала старые">Eski → yangi</option>
-          <option data-uz="Eng ko'p iqtibos qilingan" data-en="Most cited" data-ru="По цитируемости">Eng ko'p iqtibos qilingan</option>
-        </select>
-      </div>
-
-      <div class="reveal-stagger" style="display: flex; flex-direction: column; gap: 24px;">
-
-        <a href="publication-detail.html" style="display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 24px; border: 1px solid var(--ink-200); transition: all 0.3s; align-items: center;" onmouseover="this.style.borderColor='var(--green-700)'" onmouseout="this.style.borderColor='var(--ink-200)'">
-          <img src="assets/aral-sea-conservation.jpg" alt="" style="aspect-ratio: 4/3; object-fit: cover; width: 100%;"/>
-          <div>
-            <div class="pub-card-meta" style="margin-bottom: 10px;"><span style="color: var(--green-700); font-weight: 700;" data-uz="NASHR" data-en="PUBLICATION" data-ru="ПУБЛИКАЦИЯ">NASHR</span><span class="dot"></span><span>2026</span><span class="dot"></span><span>UZ</span></div>
-            <h4 data-uz="Orol dengizi havzasida barqaror sug'orish tizimlari uchun ma'lumotlarga asoslangan qaror qabul qilish" data-en="Data-driven decisions for sustainable irrigation systems in the Aral Sea basin" data-ru="Принятие решений на основе данных для устойчивых систем орошения в бассейне Аральского моря">Orol dengizi havzasida barqaror sug'orish tizimlari uchun ma'lumotlarga asoslangan qaror qabul qilish</h4>
-            <p style="color: var(--ink-600); font-size: 14px; line-height: 1.6; margin-top: 10px;">...mintaqa <strong style="background: var(--green-50); padding: 0 4px;">suv resurslari boshqaruvi</strong> uchun yangi modelni taklif etadi. Sun'iy yo'ldosh ma'lumotlari va IoT...</p>
-            <div style="display: flex; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--ink-500);">
-              <span>D. Egamberdiyeva</span><span>·</span><span data-uz="147 iqtibos" data-en="147 citations" data-ru="147 цитирований">147 iqtibos</span><span>·</span><span data-uz="2 348 yuklab olish" data-en="2,348 downloads" data-ru="2 348 скачиваний">2 348 yuklab olish</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="#" style="display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 24px; border: 1px solid var(--ink-200); transition: all 0.3s; align-items: center;" onmouseover="this.style.borderColor='var(--green-700)'" onmouseout="this.style.borderColor='var(--ink-200)'">
-          <img src="assets/farm-restructuring.jpg" alt="" style="aspect-ratio: 4/3; object-fit: cover; width: 100%;"/>
-          <div>
-            <div class="pub-card-meta" style="margin-bottom: 10px;"><span style="color: var(--green-700); font-weight: 700;" data-uz="NASHR" data-en="PUBLICATION" data-ru="ПУБЛИКАЦИЯ">NASHR</span><span class="dot"></span><span>2025</span><span class="dot"></span><span>KZ · UZ</span></div>
-            <h4 data-uz="Amudaryo havzasida transchegaraviy suv boshqaruvi: 30 yillik tahlil" data-en="Transboundary water governance in the Amu Darya basin: a 30-year assessment" data-ru="Трансграничное управление водными ресурсами в бассейне Амударьи: 30-летний обзор">Amudaryo havzasida transchegaraviy suv boshqaruvi: 30 yillik tahlil</h4>
-            <p style="color: var(--ink-600); font-size: 14px; line-height: 1.6; margin-top: 10px;">...mintaqaviy <strong style="background: var(--green-50); padding: 0 4px;">suv resurslari boshqaruvi</strong> bo'yicha 1995–2025 yillar oralig'idagi siyosat...</p>
-            <div style="display: flex; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--ink-500);">
-              <span>K. Akramov</span><span>·</span><span data-uz="89 iqtibos" data-en="89 citations" data-ru="89 цитирований">89 iqtibos</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="#" style="display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 24px; border: 1px solid var(--ink-200); transition: all 0.3s; align-items: center;" onmouseover="this.style.borderColor='var(--green-700)'" onmouseout="this.style.borderColor='var(--ink-200)'">
-          <img src="assets/young-scientist-school.jpg" alt="" style="aspect-ratio: 4/3; object-fit: cover; width: 100%;"/>
-          <div>
-            <div class="pub-card-meta" style="margin-bottom: 10px;"><span style="color: var(--gold); font-weight: 700;" data-uz="TADBIR" data-en="EVENT" data-ru="СОБЫТИЕ">TADBIR</span><span class="dot"></span><span>14 Avg 2026</span><span class="dot"></span><span>Bishkek</span></div>
-            <h4 data-uz="Yosh tadqiqotchilar maktabi — iqlim moslashuvi va suv resurslari boshqaruvi" data-en="Young Researchers School — climate adaptation and water management" data-ru="Школа молодых исследователей — климатическая адаптация и водные ресурсы">Yosh tadqiqotchilar maktabi — iqlim moslashuvi va suv resurslari boshqaruvi</h4>
-            <p style="color: var(--ink-600); font-size: 14px; line-height: 1.6; margin-top: 10px;">PhD darajasidagi 64 nafar tadqiqotchi uchun 5 kunlik intensiv ilmiy maktab. <strong style="background: var(--green-50); padding: 0 4px;">Suv resurslari</strong>...</p>
-            <div style="display: flex; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--ink-500);">
-              <span>RCGA · CAWa Project</span><span>·</span><span data-uz="Trening" data-en="Training" data-ru="Тренинг">Trening</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="#" style="display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 24px; border: 1px solid var(--ink-200); transition: all 0.3s; align-items: center;" onmouseover="this.style.borderColor='var(--green-700)'" onmouseout="this.style.borderColor='var(--ink-200)'">
-          <img src="assets/uzbek-china-lab.jpg" alt="" style="aspect-ratio: 4/3; object-fit: cover; width: 100%;"/>
-          <div>
-            <div class="pub-card-meta" style="margin-bottom: 10px;"><span style="color: var(--green-700); font-weight: 700;" data-uz="YANGILIK" data-en="NEWS" data-ru="НОВОСТЬ">YANGILIK</span><span class="dot"></span><span>5 Iyun 2026</span></div>
-            <h4 data-uz="Toshkentda yangi O'zbek-Xitoy qo'shma laboratoriyasi ochildi" data-en="New Uzbek-Chinese Joint Laboratory launched in Tashkent" data-ru="В Ташкенте открылась новая узбекско-китайская совместная лаборатория">Toshkentda yangi O'zbek-Xitoy qo'shma laboratoriyasi ochildi</h4>
-            <p style="color: var(--ink-600); font-size: 14px; line-height: 1.6; margin-top: 10px;">Yangi markaz tuproq, o'g'it va <strong style="background: var(--green-50); padding: 0 4px;">suv resurslari</strong> bo'yicha integratsiyalashgan tadqiqotlar olib boradi...</p>
-            <div style="display: flex; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--ink-500);">
-              <span>Yuz.uz</span><span>·</span><span data-uz="3 min o'qish" data-en="3 min read" data-ru="3 мин чтения">3 min o'qish</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="#" style="display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 24px; border: 1px solid var(--ink-200); transition: all 0.3s; align-items: center;" onmouseover="this.style.borderColor='var(--green-700)'" onmouseout="this.style.borderColor='var(--ink-200)'">
-          <img src="assets/central-asia-climate.jpg" alt="" style="aspect-ratio: 4/3; object-fit: cover; width: 100%;"/>
-          <div>
-            <div class="pub-card-meta" style="margin-bottom: 10px;"><span style="color: var(--green-700); font-weight: 700;" data-uz="NASHR" data-en="PUBLICATION" data-ru="ПУБЛИКАЦИЯ">NASHR</span><span class="dot"></span><span>2024</span><span class="dot"></span><span data-uz="8 davlat" data-en="8 countries" data-ru="8 стран">8 davlat</span></div>
-            <h4 data-uz="2050 yilgacha Markaziy Osiyo iqlim stsenariylari va agrar moslashuv" data-en="Central Asia climate scenarios through 2050 and agrarian adaptation" data-ru="Климатические сценарии Центральной Азии до 2050 года и аграрная адаптация">2050 yilgacha Markaziy Osiyo iqlim stsenariylari va agrar moslashuv</h4>
-            <p style="color: var(--ink-600); font-size: 14px; line-height: 1.6; margin-top: 10px;">Mintaqaviy iqlim modellari, suv balansi va <strong style="background: var(--green-50); padding: 0 4px;">resurslar boshqaruvi</strong> bo'yicha to'liq tahlil...</p>
-            <div style="display: flex; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--ink-500);">
-              <span>R. Boboqulov, A. Nazarov</span><span>·</span><span data-uz="203 iqtibos" data-en="203 citations" data-ru="203 цитирования">203 iqtibos</span>
-            </div>
-          </div>
-        </a>
-
-      </div>
-
-      <div style="margin-top: 48px; display: flex; justify-content: center; gap: 8px;">
-        <button class="filter-chip" style="background: var(--green-700); color: #fff; border-color: var(--green-700);">1</button>
-        <button class="filter-chip">2</button>
-        <button class="filter-chip">3</button>
-        <button class="filter-chip">4</button>
-        <span style="padding: 10px;">...</span>
-        <button class="filter-chip">22</button>
-      </div>
+      <div style="padding-bottom:20px;border-bottom:1px solid var(--ink-200);margin-bottom:28px"><strong id="s-count" style="font-size:17px" translate="no"></strong></div>
+      <div id="s-results" style="display:flex;flex-direction:column;gap:18px" translate="no"></div>
     </main>
   </div>
 </section>
@@ -199,5 +65,51 @@
 <script src="assets/partials.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/api-client.js"></script>
+<script src="assets/repo.js"></script>
+<script>
+(function () {
+  var R = window.RCGA_REPO, esc = R.esc;
+  var input = document.querySelector('.search-bar input'), go = document.getElementById('s-go');
+  var GROUPS = [['resources', { uz: 'Bilimlar markazi', en: 'Knowledge Hub', ru: 'Центр знаний' }, 'library.html'],
+    ['publications', { uz: 'Nashrlar', en: 'Publications', ru: 'Публикации' }, 'publications.html'],
+    ['news', { uz: 'Yangiliklar', en: 'News', ru: 'Новости' }, 'news.html'],
+    ['events', { uz: 'Tadbirlar', en: 'Events', ru: 'События' }, 'events.html'],
+    ['institutions', { uz: 'Muassasalar', en: 'Institutions', ru: 'Организации' }, 'institutions.html']];
+  var TX = { none: { uz: 'Hech narsa topilmadi', en: 'No results found', ru: 'Ничего не найдено' }, res: { uz: 'natija', en: 'results', ru: 'результатов' },
+    hint: { uz: 'Qidiruv so\'zini kiriting', en: 'Enter a search term', ru: 'Введите поисковый запрос' }, all: { uz: 'Barchasi', en: 'All', ru: 'Все' } };
+  var tt = function (o) { return o[R.ulang()] || o.en; };
+  var data = null, active = '';
+  function txt(v) { return typeof v === 'object' && v ? (v[R.ulang()] || v.en || v.uz || Object.values(v)[0] || '') : (v || ''); }
+  function card(g, x) {
+    var title = txt(x.title || x.name), sub = txt(x.summary || x.abstract || x.excerpt || x.description || '');
+    var attr = g === 'resources' ? ' data-rid="' + x.id + '" href="#"' : ' href="' + (g === 'publications' ? 'publication-detail.html?id=' + x.id : GROUPS.filter(function (z) { return z[0] === g; })[0][2]) + '"';
+    return '<a' + attr + ' style="display:block;padding:20px 24px;border:1px solid var(--ink-200)"><div style="font-size:12px;color:var(--ink-500);margin-bottom:6px">' + esc(tt(GROUPS.filter(function (z) { return z[0] === g; })[0][1])) + '</div>' +
+      '<div style="font-family:var(--font-display,inherit);font-size:20px;margin-bottom:6px">' + esc(title) + '</div><div style="color:var(--ink-600);font-size:14px">' + esc(String(sub).slice(0, 220)) + '</div></a>';
+  }
+  function draw() {
+    var box = document.getElementById('s-results'), tp = document.getElementById('s-types');
+    if (!data) { document.getElementById('s-count').textContent = tt(TX.hint); box.innerHTML = ''; tp.innerHTML = ''; return; }
+    var counts = GROUPS.map(function (g) { return [g, (data[g[0]] || []).length]; });
+    tp.innerHTML = '<button class="filter-chip ' + (!active ? 'active' : '') + '" data-g="">' + esc(tt(TX.all)) + ' · ' + data.total_matches + '</button>' +
+      counts.map(function (c) { return '<button class="filter-chip ' + (active === c[0][0] ? 'active' : '') + '" data-g="' + c[0][0] + '">' + esc(tt(c[0][1])) + ' · ' + c[1] + '</button>'; }).join('');
+    var html = '';
+    GROUPS.forEach(function (g) { if (active && active !== g[0]) return; (data[g[0]] || []).forEach(function (x) { html += card(g[0], x); }); });
+    box.innerHTML = html || '<div class="rp-empty">' + esc(tt(TX.none)) + '</div>';
+    document.getElementById('s-count').textContent = data.total_matches + ' ' + tt(TX.res) + ' — "' + data.query + '"';
+  }
+  async function run() {
+    var q = input.value.trim(); if (!q) { data = null; draw(); return; }
+    history.replaceState(null, '', '?q=' + encodeURIComponent(q));
+    try { data = await R.api('/search', { query: { q: q, limit: 20 } }); } catch (e) { data = { query: q, total_matches: 0 }; }
+    draw();
+  }
+  go.addEventListener('click', run);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+  document.getElementById('s-types').addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (b) { active = b.dataset.g; draw(); } });
+  document.getElementById('s-results').addEventListener('click', function (e) { var a = e.target.closest('[data-rid]'); if (a) { e.preventDefault(); R.openDetail(a.dataset.rid); } });
+  window.addEventListener('languageChanged', draw);
+  input.value = new URLSearchParams(location.search).get('q') || ''; run();
+})();
+</script>
 </body>
 </html>

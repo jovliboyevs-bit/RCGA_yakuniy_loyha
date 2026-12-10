@@ -6,7 +6,9 @@ from backend.app.models.user import User
 from backend.app.models.news import News
 from backend.app.models.publication import Publication
 from backend.app.models.event import Event, EventRegistration
-from backend.app.schemas.user import UserResponse, PaginatedUserResponse
+from backend.app.schemas.user import UserResponse, PaginatedUserResponse, UserCreate
+from backend.app.models.institution import Institution
+from backend.app.core.security import get_password_hash
 from backend.app.api.v1.endpoints.auth import get_current_user
 from backend.app.core.pagination import paginate_query, apply_sorting
 
@@ -35,6 +37,7 @@ VALID_ROLES = [
     "SUPERADMIN",
     "MODERATOR",
     "RESEARCHER",
+    "UNIVERSITY",
     "FARMER",
     "USER",
     "Super Admin",
@@ -89,6 +92,33 @@ def get_all_users(
         }
 
     return query.limit(size).all()
+
+@router.post("/users", response_model=UserResponse, status_code=201, summary="Create an account with any role, e.g. a university data-entry account (Super Admin)")
+def create_user_account(user_in: UserCreate, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    check_super_admin(current_user)
+    if db.query(User).filter(User.email == user_in.email).first():
+        raise HTTPException(status_code=400, detail="Ushbu email bilan foydalanuvchi allaqachon mavjud.")
+    if user_in.institution_id and not db.query(Institution).filter(Institution.id == user_in.institution_id).first():
+        raise HTTPException(status_code=404, detail="Muassasa topilmadi.")
+    user = User(email=user_in.email, full_name=user_in.full_name, hashed_password=get_password_hash(user_in.password),
+                role=user_in.role or "USER", institution_id=user_in.institution_id, organization=user_in.organization,
+                country=user_in.country, orcid_id=user_in.orcid_id, is_verified=True, is_active=True)
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return user
+
+@router.put("/users/{user_id}/institution", summary="Link a user (e.g. UNIVERSITY account) to an institution (Super Admin)")
+def set_user_institution(user_id: int, institution_id: Optional[int] = None, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    check_super_admin(current_user)
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Foydalanuvchi topilmadi")
+    if institution_id is not None and not db.query(Institution).filter(Institution.id == institution_id).first():
+        raise HTTPException(status_code=404, detail="Muassasa topilmadi.")
+    user.institution_id = institution_id
+    db.commit()
+    return {"message": "Muassasa biriktirildi", "user_id": user_id, "institution_id": institution_id}
 
 @router.put("/users/{user_id}/role")
 def update_user_role(user_id: int, role: str, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):

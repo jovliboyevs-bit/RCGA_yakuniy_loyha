@@ -40,7 +40,8 @@ def check_upload_permission(current_user: User) -> User:
         "SUPERADMIN",
         "CONTENTEDITOR",
         "MODERATOR",
-        "RESEARCHER"
+        "RESEARCHER",
+        "UNIVERSITY"
     }
     if user_role not in allowed:
         raise HTTPException(
@@ -270,4 +271,83 @@ async def upload_publication(
         "size_bytes": len(content),
         "size_human": format_file_size(len(content)),
         "storage": result["storage"]
+    }
+
+
+# ---------------------------------------------------------------------------
+# Repository attachments: documents, images, video, datasets (university cabinet)
+# ---------------------------------------------------------------------------
+RESOURCE_FILE_TYPES = {
+    # ext: (kind, allowed detected mimes, max size in MB, subfolder)
+    ".pdf": ("pdf", {"application/pdf"}, None, "publications"),
+    ".docx": ("document", {"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}, None, "publications"),
+    ".doc": ("document", {"application/msword"}, None, "publications"),
+    ".jpg": ("image", {"image/jpeg"}, None, "images"),
+    ".jpeg": ("image", {"image/jpeg"}, None, "images"),
+    ".png": ("image", {"image/png"}, None, "images"),
+    ".webp": ("image", {"image/webp"}, None, "images"),
+    ".mp4": ("video", {"video/mp4"}, 100, "videos"),
+    ".webm": ("video", {"video/webm"}, 100, "videos"),
+    ".xlsx": ("dataset", {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}, None, "datasets"),
+    ".csv": ("dataset", {"text/csv"}, None, "datasets"),
+}
+
+
+@router.post("/resource", summary="Upload a repository attachment (PDF/DOCX, image, MP4/WEBM video, XLSX/CSV dataset)")
+async def upload_resource_file(
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user)
+):
+    check_upload_permission(current_user)
+    original_name = file.filename or "unknown"
+    ext = os.path.splitext(original_name)[1].lower()
+    spec = RESOURCE_FILE_TYPES.get(ext)
+    if not spec:
+        raise HTTPException(status_code=400, detail=f"Ruxsat berilmagan format. Qabul qilinadi: {', '.join(sorted(RESOURCE_FILE_TYPES))}")
+    kind, mimes, max_mb, subfolder = spec
+    if max_mb is None:
+        max_mb = settings.MAX_IMAGE_SIZE_MB if kind == "image" else settings.MAX_DOCUMENT_SIZE_MB
+    max_size = max_mb * 1024 * 1024
+
+    chunks, total = [], 0
+    while True:
+        chunk = await file.read(64 * 1024)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > max_size:
+            raise HTTPException(status_code=413, detail=f"Fayl hajmi ruxsat etilgan {max_mb} MB dan oshib ketdi.")
+        chunks.append(chunk)
+    if total == 0:
+        raise HTTPException(status_code=400, detail="Yuklangan fayl bo'sh bo'lishi mumkin emas.")
+    content = b"".join(chunks)
+
+    if ext == ".csv":
+        # CSV has no magic bytes: accept only plain UTF-8 text without NUL bytes
+        try:
+            content.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            raise HTTPException(status_code=400, detail="CSV fayl UTF-8 kodlashida bo'lishi kerak.")
+        if b"\x00" in content:
+            raise HTTPException(status_code=400, detail="CSV fayl noto'g'ri tuzilgan.")
+        detected = "text/csv"
+    else:
+        guess = filetype.guess(content)
+        detected = guess.mime if guess else None
+        if ext == ".docx" and not detected and content.startswith(b"PK\x03\x04"):
+            try:
+                with zipfile.ZipFile(io.BytesIO(content)) as zf:
+                    if any(n.startswith("word/") for n in zf.namelist()):
+                        detected = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            except Exception:
+                pass
+        if detected not in mimes:
+            raise HTTPException(status_code=400, detail=f"Xavfsizlik tekshiruvi: faylning haqiqiy turi ({detected or 'aniqlanmadi'}) kengaytmaga mos kelmaydi.")
+
+    safe_name = f"{uuid.uuid4().hex}{ext}"
+    result = storage_manager.save_file(content=content, filename=safe_name, subfolder=subfolder, mime_type=detected)
+    return {
+        "filename": original_name, "saved_filename": safe_name, "file_url": result["file_url"], "kind": kind,
+        "mime_type": detected, "size_bytes": len(content), "size_human": format_file_size(len(content)),
+        "storage": result["storage"],
     }

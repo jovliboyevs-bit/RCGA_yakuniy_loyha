@@ -1,12 +1,14 @@
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
-from sqlalchemy import cast, String
+from sqlalchemy import cast, String, or_
 from typing import Optional
 from backend.app.db.database import get_db
 from backend.app.models.publication import Publication
 from backend.app.models.news import News
 from backend.app.models.event import Event
 from backend.app.models.institution import Institution
+from backend.app.models.resource import Resource
+from backend.app.api.v1.endpoints.resources import serialize as serialize_resource
 from backend.app.schemas.search import SearchResult
 from backend.app.core.i18n import get_language, serialize_localized
 
@@ -15,7 +17,7 @@ router = APIRouter()
 @router.get("", response_model=SearchResult, summary="Global search across portal content")
 def global_search(
     q: str = Query(..., min_length=1, description="Qidiruv so'zi"),
-    type: Optional[str] = Query(None, description="Turi: all, publication, news, event, institution"),
+    type: Optional[str] = Query(None, description="Turi: all, publication, news, event, institution, resource"),
     country: Optional[str] = Query(None, description="CAREC davlati kodi"),
     category: Optional[str] = Query(None, description="Kategoriya"),
     limit: int = Query(10, ge=1, le=50, description="Har bir toifa uchun maksimal natijalar soni"),
@@ -28,6 +30,7 @@ def global_search(
     news_list = []
     events_list = []
     institutions_list = []
+    resources_list = []
 
     # 1. Publications
     if not type or type in ["all", "publication", "publications"]:
@@ -90,7 +93,16 @@ def global_search(
         raw_institutions = inst_q.limit(limit).all()
         institutions_list = [serialize_localized(i, lang, ["name", "country_name", "description"]) for i in raw_institutions]
 
-    total = len(pubs) + len(news_list) + len(events_list) + len(institutions_list)
+    # 5. Regional Knowledge Repository (published only)
+    if not type or type in ["all", "resource", "resources"]:
+        res_q = db.query(Resource).filter(Resource.status == "published", or_(
+            cast(Resource.title, String).ilike(search_pattern), cast(Resource.summary, String).ilike(search_pattern),
+            cast(Resource.keywords, String).ilike(search_pattern), cast(Resource.data, String).ilike(search_pattern)))
+        if country and country.lower() not in ["barchasi", "all"]:
+            res_q = res_q.filter(Resource.country == country.upper())
+        resources_list = [serialize_resource(r, lang) for r in res_q.order_by(Resource.published_at.desc()).limit(limit).all()]
+
+    total = len(resources_list) + len(pubs) + len(news_list) + len(events_list) + len(institutions_list)
 
     return {
         "query": q,
@@ -98,5 +110,6 @@ def global_search(
         "publications": pubs,
         "news": news_list,
         "events": events_list,
-        "institutions": institutions_list
+        "institutions": institutions_list,
+        "resources": resources_list
     }

@@ -426,3 +426,17 @@ Bundle'dagi asosiy fayllar:
 7. **Chiroyli hover'lar** faqat desktopda — pointer: coarse (mobile) da default oddiy hover.
 
 8. **Accessibility**: barcha interaktiv elementlarga `aria-label`, focus-ring lar (btn'lar uchun `box-shadow` bilan), skip-to-content link qo'shish tavsiya etiladi. Barcha semantik teglar to'g'ri: `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`.
+
+---
+
+## Yangilanish: Regional Knowledge Repository, tematik yo'nalishlar, indikatorlar (2026-12)
+
+**Yangi sahifalar:** `library.html` (7 bo'limli markaziy kutubxona), `theme.html?t=<slug>` (9 tematik yo'nalish + indikatorlar), `services.html`, `startups.html`, `policy.html`, `cabinet.html` (universitet kabineti + moderatsiya), `logos.html` (4 ta CAREC RCGA logotip varianti, `assets/logo/*.svg`).
+
+**Backend:** `core/catalog.py` — yo'nalishlar, bo'limlar va forma maydonlari (yagona manba, `GET /api/v1/catalog`); `endpoints/resources.py`, `endpoints/indicators.py`; `POST /upload/resource` (PDF/DOCX, rasm, MP4/WEBM, XLSX/CSV).
+
+**Rollar/oqim:** `UNIVERSITY` roli ma'lumotni qoralama → tekshiruv (`pending`) → moderator tasdig'i (`published`) orqali kiritadi. Super Admin hisoblarni kabinetdagi "Accounts" bo'limida yaratadi va muassasaga biriktiradi. Ro'yxatdan o'tishda faqat USER/FARMER/RESEARCHER rolini tanlash mumkin.
+
+**Indikatorlar:** rasmiy "List of indicators" ro'yxati hali yuklanmagan. Moderator kabinetdagi "Indicator setup" → CSV import orqali yuklaydi (format shu yerda ko'rsatilgan).
+
+Dev demo hisoblar (faqat lokal): `admin@rcga.org / Admin2026!#`, `university@rcga.org / Univ2026!#`. Productionda almashtiring.

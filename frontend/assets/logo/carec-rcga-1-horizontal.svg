@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" role="img" aria-label="CAREC RCGA — Regional Center for Green Agriculture">
+  <title>CAREC RCGA — horizontal</title>
+  <rect x="8" y="14" width="112" height="112" rx="26" fill="#1a6b3a"/>
+  <path d="M64 108V58" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M64 70c-18 0-28-12-28-30 18 0 28 12 28 30Z" fill="#82d4a3"/>
+  <path d="M64 58c0-16 10-28 28-28 0 18-10 28-28 28Z" fill="#fff"/>
+  <path d="M40 100h48" stroke="#4ab574" stroke-width="5" stroke-linecap="round"/>
+  <text x="146" y="74" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="600" fill="#0c321c" letter-spacing="1">RCGA</text>
+  <rect x="148" y="88" width="64" height="22" rx="4" fill="#b08648"/>
+  <text x="180" y="104" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#fff" letter-spacing="2">CAREC</text>
+  <text x="222" y="104" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#4a514d" letter-spacing="0.4">Regional Center for Green Agriculture</text>
+</svg>
