@@ -1,6 +1,8 @@
 import { countries } from '../LanguageMenu';
 import { Page } from '../Page';
 import { Nav, Footer } from '../Layout';
+import { THEMES } from '../repo/themes';
+import '../repo/repo.css';
 import { initPage } from '../behaviors/index.js';
 
 export default function RoutePage() {
@@ -220,6 +222,22 @@ export default function RoutePage() {
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+  {/* NINE THEMATIC AREAS */}
+  <section className="section bg-cream">
+    <div className="container-wide">
+      <div className="section-head reveal">
+        <div>
+          <div className="section-label"><span className="num">ii.</span>
+            <span data-uz="Tematik yo'nalishlar" data-en="Thematic areas" data-ru="Тематические направления">Tematik yo'nalishlar</span></div>
+          <h2><span data-uz="To'qqizta yo'nalish" data-en="Nine areas" data-ru="Девять направлений">To'qqizta yo'nalish</span> <em data-uz="bitta platformada." data-en="one platform." data-ru="одна платформа.">bitta platformada.</em></h2>
+        </div>
+        <p className="lead" data-uz="Har bir yo'nalishda statistik ko'rsatkichlar, hujjatlar va amaliy tajribalar to'plangan." data-en="Each area brings together statistical indicators, documents and good practices." data-ru="В каждом направлении собраны статистические показатели, документы и лучшие практики.">Har bir yo'nalishda statistik ko'rsatkichlar, hujjatlar va amaliy tajribalar to'plangan.</p>
+      </div>
+      <div className="th-themes">
+        {THEMES.map(([slug, uz, en, ru], i) => <a key={slug} className="th-theme" href={`theme.html?t=${slug}`}><span className="n">{i + 1}.</span><span className="t" data-uz={uz} data-en={en} data-ru={ru}>{uz}</span></a>)}
       </div>
     </div>
   </section>

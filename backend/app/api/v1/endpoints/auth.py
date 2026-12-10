@@ -62,6 +62,14 @@ def require_role(allowed_roles: Union[List[str], List[UserRole]]):
         return checker(current_user)
     return role_dependency
 
+# Roles a visitor may pick for themselves. Privileged roles (SUPERADMIN, MODERATOR, UNIVERSITY)
+# are granted only by a Super Admin (PUT /admin/users/{id}/role).
+SELF_REGISTRATION_ROLES = {UserRole.USER.value, UserRole.FARMER.value, UserRole.RESEARCHER.value}
+
+def role_for_self_registration(requested) -> str:
+    role = str(requested or "").strip().upper()
+    return role if role in SELF_REGISTRATION_ROLES else UserRole.USER.value
+
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 @limiter.limit("5/minute")
 def register_user(
@@ -81,8 +89,8 @@ def register_user(
         email=user_in.email,
         full_name=user_in.full_name,
         hashed_password=hashed_pwd,
-        role=user_in.role or UserRole.USER.value,
-        institution_id=user_in.institution_id,
+        role=role_for_self_registration(user_in.role),
+        institution_id=None,  # institution links are assigned by an administrator
         organization=user_in.organization,
         country=user_in.country,
         orcid_id=user_in.orcid_id,

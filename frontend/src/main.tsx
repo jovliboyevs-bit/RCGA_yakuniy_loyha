@@ -19,6 +19,13 @@ const pages = {
   login: lazy(() => import('./pages/login')),
   admin: lazy(() => import('./pages/admin')),
   chat: lazy(() => import('./pages/chat')),
+  library: lazy(() => import('./pages/library')),
+  services: lazy(() => import('./pages/services')),
+  startups: lazy(() => import('./pages/startups')),
+  policy: lazy(() => import('./pages/policy')),
+  theme: lazy(() => import('./pages/theme')),
+  cabinet: lazy(() => import('./pages/cabinet')),
+  logos: lazy(() => import('./pages/logos')),
 };
 
 class PageError extends Component<{ children: ReactNode }, { failed: boolean }> {

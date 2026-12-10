@@ -1,8 +1,9 @@
 import DOMPurify from 'dompurify';
 
 // Only legacy rich text uses HTML; React renders page markup and user labels.
-export function setHTML(element: Element, markup: string) {
+export function setHTML(element: Element, markup: string, extraAttributes: string[] = []) {
   element.innerHTML = DOMPurify.sanitize(markup, {
+    ADD_ATTR: extraAttributes,
     USE_PROFILES: { html: true, svg: true },
     FORBID_TAGS: ['style', 'iframe', 'form'],
     FORBID_ATTR: ['srcdoc'],

@@ -189,3 +189,26 @@ img { max-inline-size: 100%; }
   .btn:hover, .pub-card:hover, .feature-card:hover, .section-card:hover, .country-chip:hover { transform: none; }
   .index-item:hover { padding-inline: 0; }
 }
+
+/* ============ Navigation: dropdown menus added to the shared Nav ============ */
+.nav-links > li { position: relative; }
+.nav-sub {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 300px; z-index: 200;
+  background: #fff; color: var(--ink-900); border: 1px solid var(--ink-200); border-radius: var(--radius-md);
+  box-shadow: 0 24px 48px -20px rgba(0,0,0,.28); padding: 8px; list-style: none; margin: 0;
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: all .22s var(--ease-out);
+}
+.nav-links .has-sub:hover .nav-sub, .nav-links .has-sub:focus-within .nav-sub { opacity: 1; visibility: visible; transform: none; }
+.nav-sub a { display: block; padding: 10px 14px; font-size: 14px; color: var(--ink-900) !important; border-radius: 8px; white-space: normal; }
+.nav-sub a:hover { background: var(--green-50); color: var(--green-800) !important; }
+.nav-sub a.active::after { display: none; }
+.nav-links > li > a { white-space: nowrap; }
+@media (min-width: 75rem) and (max-width: 1500px) { .nav .nav-links a { padding-inline: 8px; font-size: 13px; } .nav .nav-right { gap: 8px; } .nav .nav-inner { gap: 16px; } }
+@media (min-width: 75rem) and (max-width: 1280px) { .nav-links a[href="chat.html"] { display: none; } }
+@media (max-width: 74.99rem) { .nav-sub { display: none; } }
+
+@media (min-width: 75rem) and (max-width: 1500px) {
+  .nav-user > span { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-links { gap: 0; }
+}
+@media (min-width: 75rem) and (max-width: 1366px) { .nav-user > span { display: none; } }

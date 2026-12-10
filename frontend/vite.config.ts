@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const routes = ['about', 'admin', 'chat', 'events', 'institutions', 'login', 'news', 'publication-detail', 'publications', 'search'];
+const routes = ['about', 'admin', 'cabinet', 'chat', 'events', 'institutions', 'library', 'login', 'logos', 'news', 'policy', 'publication-detail', 'publications', 'search', 'services', 'startups', 'theme'];
 const csp = "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
 const securityHeaders = {
   'Content-Security-Policy': `${csp}; frame-ancestors 'none'`,
@@ -36,6 +36,9 @@ function staticCompatibility(): Plugin {
         if (/\.(jpg|jpeg|png|svg|webp)$/i.test(file)) {
           this.emitFile({ type: 'asset', fileName: `assets/${file}`, source: readFileSync(resolve('assets', file)) });
         }
+      }
+      for (const file of readdirSync(resolve('assets/logo'))) {
+        if (/\.svg$/i.test(file)) this.emitFile({ type: 'asset', fileName: `assets/logo/${file}`, source: readFileSync(resolve('assets/logo', file)) });
       }
     },
   };

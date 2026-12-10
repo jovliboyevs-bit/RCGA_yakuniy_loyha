@@ -2,8 +2,10 @@ import { useRef, useState } from 'react';
 import { LanguageMenu } from "./LanguageMenu";
 import { signOut } from '../assets/api-client.js';
 import { getSession } from './browser-session';
+import { THEMES } from './repo/themes';
 
 function isEditor() { return ['SUPERADMIN','MODERATOR','CONTENTEDITOR'].includes((getSession()?.user.role || '').toUpperCase().replace(/[\s_]/g,'')); }
+function canContribute() { return isEditor() || ['UNIVERSITY', 'RESEARCHER'].includes((getSession()?.user.role || '').toUpperCase().replace(/[\s_]/g,'')); }
 function UserMenu({dark}: {dark: boolean}) {
   const user = getSession()?.user;
   if (!user) return <a href="login.html" className="btn btn-primary btn-sm" data-uz="Kirish" data-ru="Войти" data-en="Login">Kirish</a>;
@@ -31,12 +33,22 @@ export function Nav({active, dark}: {active:string;dark:boolean}) {
     <ul id="site-navigation" className="nav-links" data-open={open} onClick={() => setOpen(false)}>
       <li><a href="index.html" className={active === 'home' ? 'active' : ''} data-uz="Bosh sahifa" data-en="Home" data-ru="Главная">Bosh sahifa</a></li>
       <li><a href="about.html" className={active === 'about' ? 'active' : ''} data-uz="RCGA Haqida" data-en="About" data-ru="О нас">RCGA Haqida</a></li>
+      <li className="has-sub"><a href="theme.html" className={active === 'themes' ? 'active' : ''} data-uz="Yo'nalishlar" data-en="Themes" data-ru="Направления">Yo'nalishlar</a>
+        <ul className="nav-sub">{THEMES.map(([slug, uz, en, ru]) => <li key={slug}><a href={`theme.html?t=${slug}`} data-uz={uz} data-en={en} data-ru={ru}>{uz}</a></li>)}</ul></li>
+      <li className="has-sub"><a href="library.html" className={active === 'hub' ? 'active' : ''} data-uz="Bilimlar markazi" data-en="Knowledge Hub" data-ru="Центр знаний">Bilimlar markazi</a>
+        <ul className="nav-sub">
+          <li><a href="library.html" data-uz="Markaziy kutubxona" data-en="Central Library" data-ru="Центральная библиотека">Markaziy kutubxona</a></li>
+          <li><a href="services.html" data-uz="Xizmatlar va laboratoriyalar" data-en="Services and laboratories" data-ru="Услуги и лаборатории">Xizmatlar va laboratoriyalar</a></li>
+          <li><a href="startups.html" data-uz="Talabalar startaplari" data-en="Students' start-ups" data-ru="Студенческие стартапы">Talabalar startaplari</a></li>
+          <li><a href="policy.html" data-uz="Siyosat va moliyalashtirish" data-en="Policy and finance" data-ru="Политика и финансирование">Siyosat va moliyalashtirish</a></li>
+        </ul></li>
       <li><a href="publications.html" className={active === 'publications' ? 'active' : ''} data-uz="Nashrlar" data-en="Publications" data-ru="Публикации">Nashrlar</a></li>
       <li><a href="news.html" className={active === 'news' ? 'active' : ''} data-uz="Yangiliklar" data-en="News" data-ru="Новости">Yangiliklar</a></li>
       <li><a href="events.html" className={active === 'events' ? 'active' : ''} data-uz="Tadbirlar" data-en="Events" data-ru="События">Tadbirlar</a></li>
       <li><a href="institutions.html" className={active === 'institutions' ? 'active' : ''} data-uz="Muassasalar" data-en="Institutions" data-ru="Учреждения">Muassasalar</a></li>
       <li><a href="search.html" className={active === 'search' ? 'active' : ''} data-uz="Qidiruv" data-en="Search" data-ru="Поиск">Qidiruv</a></li>
       <li><a href="chat.html" className={active === 'chat' ? 'active' : ''} data-uz="Chat" data-en="Chat" data-ru="Чат">Chat</a></li>
+    {canContribute() && <li><a href="cabinet.html" className={active === 'cabinet' ? 'active' : ''} data-uz="Kabinet" data-en="Cabinet" data-ru="Кабинет">Kabinet</a></li>}
     {isEditor() && <li><a href="admin.html" className={active === 'admin' ? 'active' : ''}>👑 Admin Panel</a></li>}</ul>
     <div className="nav-right">
       <div className="lang-selector-group">
@@ -70,6 +82,8 @@ export function Footer() { return (<footer className="footer">
         <h5 data-uz="Platforma" data-ru="Платформа" data-en="Platform">Platforma</h5>
         <ul>
           <li><a href="index.html" data-uz="Bosh sahifa" data-ru="Главная" data-en="Home">Bosh sahifa</a></li>
+          <li><a href="library.html" data-uz="Bilimlar markazi" data-ru="Центр знаний" data-en="Knowledge Hub">Bilimlar markazi</a></li>
+          <li><a href="theme.html" data-uz="Tematik yo'nalishlar" data-ru="Тематические направления" data-en="Thematic areas">Tematik yo'nalishlar</a></li>
           <li><a href="publications.html" data-uz="Ilmiy nashrlar" data-ru="Публикации" data-en="Publications">Ilmiy nashrlar</a></li>
           <li><a href="events.html" data-uz="Tadbirlar" data-ru="События" data-en="Events">Tadbirlar</a></li>
           <li><a href="news.html" data-uz="Yangiliklar" data-ru="Новости" data-en="News">Yangiliklar</a></li>

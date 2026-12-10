@@ -27,3 +27,11 @@ Kichik ekranda asosiy menyu tugma orqali ochiladi. Qidiruv, muassasa kartalari, 
 ## Tekshirish
 
 `npm run build` TypeScript va production buildni tekshiradi. `npm test` Chrome orqali marshrutlar, autentifikatsiya, chat, til va maketni tekshiradi. Testlarda API javoblari simulyatsiya qilinadi.
+
+## Mintaqaviy bilimlar repozitoriysi (React sahifalar)
+
+Yangi sahifalar SPA ichiga ko‘chirildi: `library`, `services`, `startups`, `policy`, `theme` (`?t=slug`), `cabinet`, `logos`. Bosh sahifada 9 yo‘nalish bloki, navigatsiyada «Yo‘nalishlar» va «Bilimlar markazi» menyulari, `search` sahifasida repozitoriy materiallari bo‘yicha jonli qidiruv bor.
+
+- Kod `src/repo/` ichida: `repo.js` (API, tarjima, ro‘yxat va batafsil oyna), `cabinet.js`, `theme.js`, `search.js`, `RepoPage.tsx`, `repo.css`. Sessiya `browser-session.ts` orqali olinadi, HTML `setHTML` (DOMPurify) bilan tozalanadi, tinglovchilar `PageScope` orqali tozalanadi.
+- UNIVERSITY roli bilan kirgan foydalanuvchi `cabinet.html` ga yo‘naltiriladi.
+- Backend: `/api/v1/catalog`, `/resources`, `/indicators`, `/catalog/types|fields`; migratsiya `a1c4f7e2b901`.

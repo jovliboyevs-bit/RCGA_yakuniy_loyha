@@ -1,4 +1,6 @@
 import sys
+import os
+import csv
 from datetime import datetime, timedelta
 from backend.app.db.database import SessionLocal, engine, Base
 from backend.app.models.user import User
@@ -6,6 +8,7 @@ from backend.app.models.news import News
 from backend.app.models.event import Event
 from backend.app.models.publication import Publication
 from backend.app.models.institution import Institution
+from backend.app.models.resource import Indicator
 from backend.app.core.security import get_password_hash
 
 def seed_db():
@@ -303,6 +306,40 @@ def seed_db():
             ]
             db.add_all(insts)
             print("Added multilingual institution seed items.")
+
+        # 3. Demo university data-entry account (development only - change/remove in production)
+        db.flush()
+        if not db.query(User).filter(User.email == "university@rcga.org").first():
+            first_uni = db.query(Institution).filter(Institution.type == "University").order_by(Institution.id).first()
+            db.add(User(
+                email="university@rcga.org",
+                full_name="Demo University Operator",
+                hashed_password=get_password_hash("Univ2026!#"),
+                role="UNIVERSITY",
+                institution_id=first_uni.id if first_uni else None,
+                organization="Demo University",
+                country=first_uni.country if first_uni else "UZ",
+                is_verified=True
+            ))
+            print("Added demo university user (university@rcga.org / Univ2026!#)")
+
+        # 4. Official statistical indicators (Attachment 2 - List of indicators). Only missing codes are
+        #    inserted, so moderator edits made later in the cabinet are never overwritten.
+        csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "indicators_seed.csv")
+        if os.path.exists(csv_path):
+            existing = {c for (c,) in db.query(Indicator.code).all()}
+            added = 0
+            with open(csv_path, encoding="utf-8-sig", newline="") as fh:
+                for row in csv.DictReader(fh):
+                    if row["code"] in existing:
+                        continue
+                    db.add(Indicator(theme=row["theme"], code=row["code"],
+                                     name={"en": row["name_en"], "ru": row["name_ru"], "uz": row["name_uz"]},
+                                     unit=row["unit"] or None, data_type=row["data_type"], frequency=row["frequency"],
+                                     sort_order=int(row["sort_order"] or 0), is_active=True))
+                    added += 1
+            if added:
+                print(f"Added {added} statistical indicators from indicators_seed.csv")
 
         db.commit()
         print("Database seeding completed successfully.")

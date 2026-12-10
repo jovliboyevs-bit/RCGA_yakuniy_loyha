@@ -13,11 +13,16 @@ ALGORITHM = "HS256"
 # Redis client initialization (optional, fallback to DB)
 _redis_client = None
 
+_redis_retry_after = 0.0  # when Redis is down, do not retry (and wait for the timeout) on every request
+
 def get_redis_client():
-    global _redis_client
+    global _redis_client, _redis_retry_after
     if _redis_client is not None:
         return _redis_client
     if not settings.REDIS_URL:
+        return None
+    import time
+    if time.monotonic() < _redis_retry_after:
         return None
     try:
         import redis
@@ -26,6 +31,7 @@ def get_redis_client():
         _redis_client = client
         return _redis_client
     except Exception:
+        _redis_retry_after = time.monotonic() + 60
         return None
 
 def get_password_hash(password: str) -> str:

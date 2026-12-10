@@ -240,6 +240,8 @@ export function bindAuthForms(scope) {
           const isAdmin = r === 'SUPERADMIN' || r === 'MODERATOR' || r === 'CONTENTEDITOR';
           if (isAdmin) {
             navigateTo('admin.html');
+          } else if (r === 'UNIVERSITY') {
+            navigateTo('cabinet.html');
           } else {
             navigateTo('index.html');
           }
