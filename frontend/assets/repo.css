@@ -191,3 +191,6 @@
   .nav-burger { width: 38px !important; flex: 0 0 38px; }
   .lang-selector-group button { padding-left: 7px !important; padding-right: 7px !important; }
 }
+
+/* Signed-in users on phones: hide the long name label so the burger stays reachable */
+@media (max-width: 900px) { .nav-user-name { display: none; } }

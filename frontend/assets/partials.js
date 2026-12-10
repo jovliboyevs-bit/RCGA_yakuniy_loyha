@@ -84,7 +84,7 @@ if (typeof document !== 'undefined' && !document.querySelector('link[href$="asse
     if (user) {
       authBtnHTML = `
         <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 13px; font-weight: 600; color: ${darkHero ? '#fff' : 'var(--ink-900)'};">${user.full_name || user.email} (${user.role})</span>
+          <span class="nav-user-name" style="font-size: 13px; font-weight: 600; color: ${darkHero ? '#fff' : 'var(--ink-900)'};">${user.full_name || user.email} (${user.role})</span>
           <button onclick="localStorage.removeItem('rcga_token'); localStorage.removeItem('rcga_refresh'); localStorage.removeItem('rcga_user'); window.location.reload();" class="btn btn-outline btn-sm" style="padding: 6px 12px; font-size: 12px;" data-uz="Chiqish" data-ru="Выход" data-en="Logout">Chiqish</button>
         </div>
       `;
