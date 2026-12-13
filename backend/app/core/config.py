@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30  # 30 minutes
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7     # 7 days
 
+    # Initial super admin (created by seed on first start)
+    ADMIN_EMAIL: str = "admin@rcga.org"
+    ADMIN_PASSWORD: str = "Admin2026!#"
+
     # Database (PostgreSQL default)
     DATABASE_URL: str = "postgresql+psycopg2://postgres:postgres@localhost:5432/rcga_db"
 
@@ -37,8 +41,9 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://localhost:6379/0"
 
     # AI Keys
+    OPENROUTER_API_KEY: str = ""
+    OPENROUTER_MODEL: str = "google/gemini-3.7-flash"  # any model id from openrouter.ai/models
     OPENAI_API_KEY: str = ""
-    GEMINI_API_KEY: str = ""
 
     # Storage & File Uploads (Local or MinIO/S3)
     UPLOAD_DIR: str = os.path.join(_BACKEND_DIR, "uploads")
