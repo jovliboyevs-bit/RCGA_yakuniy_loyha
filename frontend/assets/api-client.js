@@ -1,7 +1,40 @@
 import { navigateTo } from '../src/navigation';
-import { clearSession, getAIKey, getSession, removeLegacyCredentials, startSession } from '../src/browser-session';
+import { clearSession, getAIKey, getAIModel, getSession, removeLegacyCredentials, startSession } from '../src/browser-session';
 // RCGA API Client — Connects high-fidelity UI to FastAPI Backend
 const API_BASE = '/api/v1';
+
+const AI_ERRORS = {
+  uz: {
+    invalid_key: "OpenRouter kaliti noto'g'ri yoki bekor qilingan. Kalitni tekshirib, qayta kiriting.",
+    no_credits: "OpenRouter hisobingizda mablag' yetarli emas. Hisobni to'ldiring yoki bepul model tanlang.",
+    model_unavailable: "Bu model hozir ishlamayapti. Sozlamalardan boshqa model tanlang.",
+    rate_limited: "So'rovlar juda ko'p. Bir daqiqadan keyin qayta urinib ko'ring.",
+    provider_unavailable: "OpenRouter javob bermadi. Birozdan keyin qayta urinib ko'ring.",
+    default: "Kechirasiz, javob olishda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
+  },
+  ru: {
+    invalid_key: 'Ключ OpenRouter неверный или отозван. Проверьте ключ и введите его снова.',
+    no_credits: 'На счёте OpenRouter недостаточно средств. Пополните счёт или выберите бесплатную модель.',
+    model_unavailable: 'Эта модель сейчас недоступна. Выберите другую модель в настройках.',
+    rate_limited: 'Слишком много запросов. Повторите попытку через минуту.',
+    provider_unavailable: 'OpenRouter не ответил. Повторите попытку чуть позже.',
+    default: 'К сожалению, произошла ошибка. Пожалуйста, повторите попытку.',
+  },
+  en: {
+    invalid_key: 'The OpenRouter key is wrong or was revoked. Check the key and enter it again.',
+    no_credits: 'Your OpenRouter account is out of credits. Top it up or choose a free model.',
+    model_unavailable: 'This model is not available right now. Choose another one in settings.',
+    rate_limited: 'Too many requests. Try again in a minute.',
+    provider_unavailable: 'OpenRouter did not respond. Try again shortly.',
+    default: 'Sorry, an error occurred while fetching the response. Please try again.',
+  },
+};
+
+async function aiErrorText(res, language) {
+  const texts = AI_ERRORS[language] || AI_ERRORS.uz;
+  const body = await res.json().catch(() => null);
+  return texts[res.status === 429 ? 'rate_limited' : body?.detail?.code] || texts.default;
+}
 
 async function revokeToken(token) {
   const res = await fetch(`${API_BASE}/auth/logout`, {
@@ -192,8 +225,12 @@ export const RCGA_API = {
     try {
       const storedKey = getAIKey();
       const payload = { message, language, history };
-      if (storedKey) payload.api_key = storedKey;
-      
+      if (storedKey) {
+        payload.api_key = storedKey;
+        const model = getAIModel();
+        if (model) payload.model = model.id;
+      }
+
       const res = await fetch(`${API_BASE}/ai/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -203,9 +240,25 @@ export const RCGA_API = {
       if (res.ok) {
         return await res.json();
       }
-      return { response: 'Kechirasiz, javob olishda xatolik yuz berdi. Iltimos, qayta urinib ko\'ring.' };
+      return { response: await aiErrorText(res, language) };
     } catch (err) {
       return { response: 'Server bilan bog\'lanishda uzilish bo\'ldi. Tarmoqni tekshiring.' };
+    }
+  },
+
+  // Checks an OpenRouter key and returns the models it can be used with.
+  async getAIModels(apiKey, language = 'uz', signal) {
+    try {
+      const res = await fetch(`${API_BASE}/ai/models`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: apiKey }),
+        signal,
+      });
+      if (res.ok) return await res.json();
+      return { error: await aiErrorText(res, language) };
+    } catch {
+      return { error: (AI_ERRORS[language] || AI_ERRORS.uz).provider_unavailable };
     }
   },
 

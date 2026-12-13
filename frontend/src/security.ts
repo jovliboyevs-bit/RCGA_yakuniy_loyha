@@ -12,22 +12,29 @@ export function setHTML(element: Element, markup: string, extraAttributes: strin
 
 export function setMessageHTML(element: Element, markup: string) {
   element.innerHTML = DOMPurify.sanitize(markup, {
-    ALLOWED_TAGS: ['a', 'br', 'code', 'div', 'em', 'li', 'ol', 'p', 'span', 'strong', 'ul'],
-    ALLOWED_ATTR: ['class', 'href', 'title'],
+    ALLOWED_TAGS: ['a', 'br', 'code', 'div', 'em', 'h3', 'h4', 'hr', 'li', 'ol', 'p', 'span', 'strong', 'ul'],
+    ALLOWED_ATTR: ['class', 'href', 'start', 'title'],
     ALLOW_DATA_ATTR: false,
     ALLOW_ARIA_ATTR: false,
   });
 }
 
-export function publicationSourceURL(value: unknown) {
+const SOURCE_PAGES = ['/publications.html', '/library.html', '/news.html', '/events.html', '/institutions.html'];
+
+// Pages an assistant answer may link to as its source; anything else is shown as plain text.
+export function sourceURL(value: unknown) {
   if (typeof value !== 'string') return null;
   try {
     const url = new URL(value, window.location.origin);
     if (url.origin !== window.location.origin) return null;
-    if (url.pathname === '/publications.html') return url.pathname;
+    if (SOURCE_PAGES.includes(url.pathname)) return url.pathname;
     const id = url.searchParams.get('id');
     if (url.pathname === '/publication-detail.html' && id && /^[1-9][0-9]*$/.test(id)) {
       return `${url.pathname}?id=${id}`;
+    }
+    const theme = url.searchParams.get('t');
+    if (url.pathname === '/theme.html' && theme && /^[a-z-]{1,40}$/.test(theme)) {
+      return `${url.pathname}?t=${theme}`;
     }
   } catch { /* Invalid URLs have no clickable target. */ }
   return null;

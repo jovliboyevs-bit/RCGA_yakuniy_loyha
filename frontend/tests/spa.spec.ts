@@ -156,6 +156,9 @@ test('chat sends once and strips executable source URLs', async ({ page }) => {
     await route.fulfill({ json: { response: 'Suvni tejang.', relevant_sources: [
       { title: 'External source', url: 'https://example.com/publication' },
       { title: 'RCGA source', url: '/publication-detail.html?id=7' },
+      { type: 'event', title: 'Forum 2026', url: 'events.html' },
+      { type: 'indicator', title: 'Pests', url: 'theme.html?t=pest-disease' },
+      { title: 'Admin page', url: 'admin.html' },
     ] } });
   });
   await page.goto('/chat.html');
@@ -164,13 +167,27 @@ test('chat sends once and strips executable source URLs', async ({ page }) => {
   await expect(page.locator('#messages-container')).toContainText('Suvni tejang.');
   await expect(page.locator('#messages-container span.chat-source-item').filter({ hasText: 'External source' })).toBeVisible();
   await expect(page.locator('#messages-container').getByRole('link', { name: /RCGA source/ })).toHaveAttribute('href', '/publication-detail.html?id=7');
+  await expect(page.locator('#messages-container').getByRole('link', { name: /📅 Forum 2026/ })).toHaveAttribute('href', '/events.html');
+  await expect(page.locator('#messages-container').getByRole('link', { name: /📊 Pests/ })).toHaveAttribute('href', '/theme.html?t=pest-disease');
+  await expect(page.locator('#messages-container span.chat-source-item').filter({ hasText: 'Admin page' })).toBeVisible();
   expect(calls).toBe(1);
 });
 
+const OPENROUTER_KEY = 'sk-or-v1-test0000000000000000';
+const AI_MODELS = { default_model: 'acme/standard', models: [
+  { id: 'acme/free', name: 'Acme: Free', prompt_price: 0, completion_price: 0 },
+  { id: 'acme/router', name: 'Acme: Router', prompt_price: null, completion_price: null },
+  { id: 'acme/standard', name: 'Acme: Standard', prompt_price: 0.75, completion_price: 3.75 },
+] };
+
 test('chat draft avoids the URL and AI key stays in the current tab', async ({ page }) => {
   let requests = 0;
+  await page.route('**/api/v1/ai/models', route => {
+    expect(route.request().postDataJSON()).toEqual({ api_key: OPENROUTER_KEY });
+    return route.fulfill({ json: AI_MODELS });
+  });
   await page.route('**/api/v1/ai/chat', route => {
-    expect(route.request().postDataJSON()).toMatchObject({ api_key: 'test-key', message: 'Private draft' });
+    expect(route.request().postDataJSON()).toMatchObject({ api_key: OPENROUTER_KEY, model: 'acme/standard', message: 'Private draft' });
     requests++;
     return route.fulfill({ json: { response: 'Test answer' } });
   });
@@ -181,9 +198,10 @@ test('chat draft avoids the URL and AI key stays in the current tab', async ({ p
   await expect(page).toHaveURL(/\/chat.html$/);
   await expect(page.locator('#chat-textarea')).toHaveValue('Private draft');
   expect(requests).toBe(0);
-  page.on('dialog', dialog => dialog.accept());
   await page.locator('#open-settings-btn').click();
-  await page.locator('#gemini-key-input').fill('test-key');
+  await page.locator('#openrouter-key-input').fill(OPENROUTER_KEY);
+  await page.locator('#check-key-btn').click();
+  await expect(page.locator('#model-select')).toHaveValue('acme/standard');
   await page.locator('#save-key-btn').click();
   await page.locator('#chat-send-btn').click();
   await expect(page.locator('#messages-container')).toContainText('Test answer');
@@ -196,6 +214,88 @@ test('chat draft avoids the URL and AI key stays in the current tab', async ({ p
   await page.locator('#chat-textarea').fill('Private draft');
   await page.locator('#chat-send-btn').click();
   await expect.poll(() => requests).toBe(2);
+});
+
+test('OpenRouter key is checked before a model can be chosen', async ({ page }) => {
+  const payloads: Record<string, unknown>[] = [];
+  let chatStatus = 200;
+  await page.route('**/api/v1/ai/models', route => route.request().postDataJSON().api_key === OPENROUTER_KEY
+    ? route.fulfill({ json: AI_MODELS })
+    : route.fulfill({ status: 400, json: { detail: { code: 'invalid_key' } } }));
+  await page.route('**/api/v1/ai/chat', route => {
+    payloads.push(route.request().postDataJSON());
+    return chatStatus === 200 ? route.fulfill({ json: { response: 'Javob' } })
+      : route.fulfill({ status: chatStatus, json: { detail: { code: 'no_credits' } } });
+  });
+  await page.goto('/chat.html');
+  const chip = page.locator('#chat-model-btn');
+  const dialog = page.getByRole('dialog', { name: 'AI modeli sozlamalari' });
+  const send = async (text: string) => {
+    await page.locator('#chat-textarea').fill(text);
+    await page.locator('#chat-send-btn').click();
+    await expect.poll(() => payloads.at(-1)?.message).toBe(text);
+  };
+  await expect(dialog).toBeHidden();
+  await expect(chip).toHaveText('Standart model');
+  await send('Kalitsiz savol');
+  expect(payloads[0]).not.toHaveProperty('api_key');
+  expect(payloads[0]).not.toHaveProperty('model');
+
+  await chip.click();
+  await expect(page.locator('#openrouter-key-input')).toBeFocused();
+  await expect(page.locator('#clear-key-btn')).toBeHidden();
+  await page.locator('#openrouter-key-input').fill('AIzaWrongProvider');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#ai-key-status')).toContainText("kaliti noto'g'ri");
+  await expect(page.locator('#model-select')).toBeHidden();
+  await expect(page.locator('#save-key-btn')).toBeDisabled();
+
+  await page.locator('#openrouter-key-input').fill(OPENROUTER_KEY);
+  await page.locator('#check-key-btn').click();
+  await expect(page.locator('#model-info')).toContainText('$0.75');
+  await page.locator('#model-search').fill('topilmaydigan');
+  await expect(page.locator('#save-key-btn')).toBeDisabled();
+  await page.locator('#model-search').fill('free');
+  await expect(page.locator('#model-select option')).toHaveCount(1);
+  await expect(page.locator('#model-info')).toContainText('Bepul');
+  await page.locator('#save-key-btn').click();
+  await expect(dialog).toBeHidden();
+  await expect(chip).toHaveText('Acme: Free');
+  await expect(chip).toBeFocused();
+  await send('Kalit bilan savol');
+  expect(payloads[1]).toMatchObject({ api_key: OPENROUTER_KEY, model: 'acme/free' });
+
+  chatStatus = 400;
+  await send('Pul tugadi');
+  await expect(page.locator('#messages-container')).toContainText("mablag' yetarli emas");
+
+  await page.reload();
+  await expect(chip).toHaveText('Acme: Free');
+  await chip.click();
+  await expect(page.locator('#model-select')).toHaveValue('acme/free');
+  await expect(page.locator('#openrouter-key-input')).toHaveValue('');
+  await page.locator('#clear-key-btn').click();
+  await expect(chip).toHaveText('Standart model');
+  expect(await page.evaluate(() => JSON.stringify({ ...sessionStorage, ...localStorage }))).not.toContain(OPENROUTER_KEY);
+});
+
+test('AI settings fit a phone and a key from an older build is dropped', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('rcga.tab.ai', 'AIzaOldGeminiKey'));
+  await page.route('**/api/v1/ai/models', route => route.fulfill({ json: AI_MODELS }));
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/chat.html');
+  expect(await page.evaluate(() => sessionStorage.getItem('rcga.tab.ai'))).toBeNull();
+  await page.locator('#chat-model-btn').click();
+  await page.locator('#openrouter-key-input').fill(OPENROUTER_KEY);
+  await page.locator('#check-key-btn').click();
+  await expect(page.locator('#model-select')).toBeVisible();
+  for (const selector of ['#chat-model-btn', '#export-chat-btn', '.modal-card', '#check-key-btn', '#model-select', '#save-key-btn']) {
+    await page.locator(selector).scrollIntoViewIfNeeded();
+    const box = await page.locator(selector).boundingBox();
+    expect(box!.x, selector).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width, selector).toBeLessThanOrEqual(320);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
 test('language menu and home layout work at desktop and phone widths', async ({ page }) => {

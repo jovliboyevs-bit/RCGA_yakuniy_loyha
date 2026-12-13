@@ -47,6 +47,7 @@ export default function RoutePage() {
           <span id="chat-session-title">Suv resurslari haqida ayting</span>
         </div>
         <div className="chat-top-actions">
+          <button type="button" className="chat-model-chip" id="chat-model-btn"><span id="chat-model-name">Standart model</span></button>
           <button className="chat-icon-btn" id="export-chat-btn" title="Suhbatni nusxalash">
             <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" /></svg>
           </button>
@@ -76,23 +77,32 @@ export default function RoutePage() {
       </div>
     </main>
   </div>
-  {/* Settings Modal (API Key configuration) */}
+  {/* AI settings: visitor's own OpenRouter key, then the model. Texts are set by behaviors/chat.js */}
   <div className="modal-backdrop" id="settings-modal">
-    <div className="modal-card">
-      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16}}>
-        <h3 id="lbl-modal-title" style={{fontFamily: 'var(--serif)', fontSize: 19, color: 'var(--ink-950)'}}>AI Dvigateli Sozlamalari</h3>
-        <button id="close-settings-btn" style={{background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: 'var(--ink-400)'}}>×</button>
+    <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="lbl-modal-title">
+      <div className="ai-modal-head">
+        <h3 id="lbl-modal-title">AI modeli sozlamalari</h3>
+        <button type="button" id="close-settings-btn" className="ai-modal-close">×</button>
       </div>
-      <p id="lbl-modal-desc" style={{fontSize: '13.5px', color: 'var(--ink-600)', marginBottom: 16, lineHeight: '1.5'}}>
-        Tizim avtomatik ravishda <strong>RCGA Agro-Expert RAG Dvigateli</strong> orqali platforma ilmiy bazasi asosida ishlaydi. Istasangiz, to'g'ridan-to'g'ri tashqi Google Gemini yoki OpenAI API kalitingizni ham ulashingiz mumkin:
-      </p>
-      <div style={{marginBottom: 14}}>
-        <label id="lbl-modal-key" style={{display: 'block', fontFamily: 'var(--mono)', fontSize: 11, textTransform: 'uppercase', color: 'var(--ink-500)', marginBottom: 6}}>Google Gemini API Kaliti</label>
-        <input type="password" id="gemini-key-input" autoComplete="off" placeholder="AIzaSy..." style={{width: '100%', padding: '10px 12px', border: '1.5px solid var(--ink-200)', borderRadius: 8, fontFamily: 'var(--mono)', fontSize: 13}} />
+      <p id="lbl-modal-desc" className="ai-modal-desc" />
+      <div className="ai-label-row">
+        <label id="lbl-modal-key" className="ai-label" htmlFor="openrouter-key-input">OpenRouter API kaliti</label>
+        <a id="get-key-link" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer" />
       </div>
-      <div style={{display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 20}}>
-        <button id="clear-key-btn" className="btn btn-outline btn-sm" style={{padding: '8px 14px', fontSize: '12.5px'}}>Tozalash</button>
-        <button id="save-key-btn" className="btn btn-primary btn-sm" style={{padding: '8px 18px', fontSize: '12.5px'}}>Saqlash</button>
+      <div className="ai-key-row">
+        <input type="password" id="openrouter-key-input" className="ai-input" autoComplete="off" spellCheck={false} placeholder="sk-or-v1-..." aria-describedby="ai-key-status" />
+        <button type="button" id="check-key-btn" className="btn btn-outline btn-sm">Tekshirish</button>
+      </div>
+      <p id="ai-key-status" className="ai-status" role="status" />
+      <div id="ai-model-block" hidden>
+        <label id="lbl-modal-model" className="ai-label" htmlFor="model-search">Model</label>
+        <input type="search" id="model-search" className="ai-input" autoComplete="off" />
+        <select id="model-select" className="ai-model-select" size={7} aria-labelledby="lbl-modal-model" />
+        <p id="model-info" className="ai-model-info" aria-live="polite" />
+      </div>
+      <div className="ai-modal-actions">
+        <button type="button" id="clear-key-btn" className="btn btn-outline btn-sm">Kalitni o'chirish</button>
+        <button type="button" id="save-key-btn" className="btn btn-primary btn-sm" disabled>Saqlash</button>
       </div>
     </div>
   </div>

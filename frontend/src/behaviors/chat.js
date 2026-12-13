@@ -1,6 +1,9 @@
 import { RCGA_API } from '../../assets/api-client.js';
-import { setHTML, setMessageHTML, escapeHTML, publicationSourceURL } from '../security';
-import { getAIKey, getChatState, getSession, saveChatState, setAIKey } from '../browser-session';
+import { setHTML, setMessageHTML, escapeHTML, sourceURL } from '../security';
+import { getAIKey, getAIModel, getChatState, getSession, saveChatState, setAIKey } from '../browser-session';
+import { formatMarkdown } from '../chat-markdown';
+
+const SOURCE_ICONS = { publication: '📄', resource: '📚', news: '📰', event: '📅', institution: '🏛️', indicator: '📊' };
 
 export function initPage(scope) {
 
@@ -18,10 +21,25 @@ export function initPage(scope) {
           senderYou: "Siz",
           sourcesTitle: "Foydalanilgan RCGA manbalari",
           error: "Kechirasiz, javob olishda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
-          modalTitle: "AI Dvigateli Sozlamalari",
-          modalDesc: "Tizim avtomatik ravishda <strong>RCGA Agro-Expert RAG Dvigateli</strong> orqali platforma ilmiy bazasi asosida ishlaydi. Istasangiz, to'g'ridan-to'g'ri tashqi Google Gemini yoki OpenAI API kalitingizni ham ulashingiz mumkin:",
-          modalKey: "Google Gemini API Kaliti",
-          modalClear: "Tozalash",
+          modalTitle: "AI modeli sozlamalari",
+          modalDesc: "Odatda chat saytning standart modeli bilan ishlaydi. O'zingizning OpenRouter kalitingizni kiritsangiz, modelni o'zingiz tanlaysiz va sarf sizning OpenRouter hisobingizdan yechiladi. Kalit faqat shu brauzer tabida turadi, serverda saqlanmaydi.",
+          modalKey: "OpenRouter API kaliti",
+          modalGetKey: "Kalit olish",
+          modalCheck: "Tekshirish",
+          modalChecking: "Kalit tekshirilmoqda...",
+          modalKeyOk: "Kalit ishlayapti. Endi modelni tanlang.",
+          modalKeyEmpty: "Avval kalitni kiriting.",
+          modalSavedKey: "Saqlangan kalit ishlatilyapti",
+          modalModel: "Model",
+          modalSearch: "Model nomi bo'yicha qidirish",
+          modalNoMatch: "Bunday model topilmadi.",
+          modelFree: "Bepul",
+          modelVaries: "Narxi OpenRouter tanlagan modelga bog'liq",
+          modelPrice: "Savol: {in}, javob: {out} (1 million token uchun)",
+          defaultModel: "Standart model",
+          modelButton: "AI modelini tanlash",
+          modalClose: "Yopish",
+          modalClear: "Kalitni o'chirish",
           modalSave: "Saqlash",
           chips: [
             { label: "💧 Suv resurslari", query: "Suv resurslari haqida ayting" },
@@ -42,10 +60,25 @@ export function initPage(scope) {
           senderYou: "Вы",
           sourcesTitle: "Использованные источники RCGA",
           error: "К сожалению, произошла ошибка. Пожалуйста, повторите попытку.",
-          modalTitle: "Настройки ИИ-движка",
-          modalDesc: "Система автоматически работает на базе <strong>RCGA Agro-Expert RAG</strong> с опорой на научную базу. При желании вы можете подключить собственный ключ Google Gemini или OpenAI API:",
-          modalKey: "Ключ Google Gemini API",
-          modalClear: "Очистить",
+          modalTitle: "Настройки ИИ-модели",
+          modalDesc: "Обычно чат работает на стандартной модели сайта. Если ввести свой ключ OpenRouter, вы сможете выбрать модель сами, а расходы спишутся с вашего счёта OpenRouter. Ключ хранится только в этой вкладке браузера и не сохраняется на сервере.",
+          modalKey: "API-ключ OpenRouter",
+          modalGetKey: "Получить ключ",
+          modalCheck: "Проверить",
+          modalChecking: "Проверяем ключ...",
+          modalKeyOk: "Ключ работает. Теперь выберите модель.",
+          modalKeyEmpty: "Сначала введите ключ.",
+          modalSavedKey: "Используется сохранённый ключ",
+          modalModel: "Модель",
+          modalSearch: "Поиск по названию модели",
+          modalNoMatch: "Такая модель не найдена.",
+          modelFree: "Бесплатно",
+          modelVaries: "Цена зависит от модели, которую выберет OpenRouter",
+          modelPrice: "Вопрос: {in}, ответ: {out} (за 1 млн токенов)",
+          defaultModel: "Стандартная модель",
+          modelButton: "Выбрать модель ИИ",
+          modalClose: "Закрыть",
+          modalClear: "Удалить ключ",
           modalSave: "Сохранить",
           chips: [
             { label: "💧 Водные ресурсы", query: "Расскажите о водных ресурсах и орошении" },
@@ -66,10 +99,25 @@ export function initPage(scope) {
           senderYou: "You",
           sourcesTitle: "RCGA Sources Referenced",
           error: "Sorry, an error occurred while fetching the response. Please try again.",
-          modalTitle: "AI Engine Settings",
-          modalDesc: "The system runs automatically using the <strong>RCGA Agro-Expert RAG Engine</strong> grounded in the knowledge repository. Optionally, you can supply your own Google Gemini or OpenAI API key:",
-          modalKey: "Google Gemini API Key",
-          modalClear: "Clear",
+          modalTitle: "AI model settings",
+          modalDesc: "By default the chat uses the site's standard model. Enter your own OpenRouter key to choose the model yourself; usage is charged to your OpenRouter account. The key stays in this browser tab and is not stored on the server.",
+          modalKey: "OpenRouter API key",
+          modalGetKey: "Get a key",
+          modalCheck: "Check",
+          modalChecking: "Checking the key...",
+          modalKeyOk: "The key works. Now choose a model.",
+          modalKeyEmpty: "Enter a key first.",
+          modalSavedKey: "Using the saved key",
+          modalModel: "Model",
+          modalSearch: "Search by model name",
+          modalNoMatch: "No model matches.",
+          modelFree: "Free",
+          modelVaries: "Price depends on the model OpenRouter picks",
+          modelPrice: "Input: {in}, output: {out} (per 1M tokens)",
+          defaultModel: "Default model",
+          modelButton: "Choose the AI model",
+          modalClose: "Close",
+          modalClear: "Remove key",
           modalSave: "Save",
           chips: [
             { label: "💧 Water Resources", query: "Tell me about water resources and irrigation" },
@@ -176,17 +224,16 @@ export function initPage(scope) {
         if (textarea) textarea.placeholder = t.placeholder;
         if (lblDisclaimer) lblDisclaimer.textContent = t.disclaimer;
 
-        // Modal elements
-        const lblModalTitle = document.getElementById('lbl-modal-title');
-        const lblModalDesc = document.getElementById('lbl-modal-desc');
-        const lblModalKey = document.getElementById('lbl-modal-key');
-        const clearKeyBtn = document.getElementById('clear-key-btn');
-        const saveKeyBtn = document.getElementById('save-key-btn');
-        if (lblModalTitle) lblModalTitle.textContent = t.modalTitle;
-        if (lblModalDesc) setHTML(lblModalDesc, t.modalDesc);
-        if (lblModalKey) lblModalKey.textContent = t.modalKey;
-        if (clearKeyBtn) clearKeyBtn.textContent = t.modalClear;
-        if (saveKeyBtn) saveKeyBtn.textContent = t.modalSave;
+        for (const [id, text] of Object.entries({
+          'lbl-modal-title': t.modalTitle, 'lbl-modal-desc': t.modalDesc, 'lbl-modal-key': t.modalKey,
+          'get-key-link': `${t.modalGetKey} ↗`, 'check-key-btn': t.modalCheck, 'lbl-modal-model': t.modalModel,
+          'clear-key-btn': t.modalClear, 'save-key-btn': t.modalSave,
+        })) document.getElementById(id).textContent = text;
+        modelSearch.placeholder = t.modalSearch;
+        closeSettingsBtn.setAttribute('aria-label', t.modalClose);
+        openSettingsBtn.title = t.modalTitle;
+        modelBtn.title = t.modelButton;
+        showModelName();
 
         // Re-render suggestion chips
         if (suggestionsBox) {
@@ -261,66 +308,6 @@ export function initPage(scope) {
         return sessions.find(s => s.id === currentSessionId) || sessions[0];
       }
 
-      function formatMarkdown(text) {
-        if (!text) return '';
-        let html = escapeHtml(text);
-
-        // Bold: **text**
-        html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-
-        // Italic: *text*
-        html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
-
-        // DOI badge: `10.xxxx/xxxx` or `code`
-        html = html.replace(/`([^`]+)`/g, function (match, p1) {
-          if (p1.startsWith('10.') || p1.includes('/rcga.')) {
-            return `<a href="publications.html" class="doi-badge" title="Nashrni ko'rish">DOI: ${p1} ↗</a>`;
-          }
-          return `<code class="doi-badge">${p1}</code>`;
-        });
-
-        // Convert lists and paragraphs
-        const lines = html.split('\n');
-        let inList = false;
-        let listType = 'ul';
-        let res = [];
-
-        for (let line of lines) {
-          const trimmed = line.trim();
-          const olMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
-          const ulMatch = trimmed.match(/^[-•*]\s+(.*)$/);
-
-          if (olMatch) {
-            if (!inList || listType !== 'ol') {
-              if (inList) res.push(`</${listType}>`);
-              res.push('<ol>');
-              inList = true;
-              listType = 'ol';
-            }
-            res.push(`<li>${olMatch[2]}</li>`);
-          } else if (ulMatch) {
-            if (!inList || listType !== 'ul') {
-              if (inList) res.push(`</${listType}>`);
-              res.push('<ul>');
-              inList = true;
-              listType = 'ul';
-            }
-            res.push(`<li>${ulMatch[1]}</li>`);
-          } else {
-            if (inList) {
-              res.push(`</${listType}>`);
-              inList = false;
-            }
-            if (trimmed.length > 0) {
-              res.push(`<p>${trimmed}</p>`);
-            }
-          }
-        }
-        if (inList) res.push(`</${listType}>`);
-
-        return res.join('');
-      }
-
       function escapeHtml(str) {
         return (str || '').replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
@@ -359,9 +346,9 @@ export function initPage(scope) {
                   <div class="chat-sources-title">${t.sourcesTitle}</div>
                   <div class="chat-sources-list">
                     ${msg.sources.map(source => {
-                      const href = publicationSourceURL(source?.url);
+                      const href = sourceURL(source?.url);
                       const doi = source?.doi ? ` (DOI: ${escapeHTML(source.doi)})` : '';
-                      const label = `📄 ${escapeHTML(source?.title)}${doi}`;
+                      const label = `${SOURCE_ICONS[source?.type] || '📄'} ${escapeHTML(source?.title)}${doi}`;
                       return href ? `<a href="${escapeHTML(href)}" class="chat-source-item">${label} ↗</a>`
                         : `<span class="chat-source-item">${label}</span>`;
                     }).join('')}
@@ -595,48 +582,138 @@ export function initPage(scope) {
         });
       }
 
-      // AI Settings Modal
+      // AI settings: the visitor's own OpenRouter key is checked first, then a model is chosen.
       const settingsModal = document.getElementById('settings-modal');
       const openSettingsBtn = document.getElementById('open-settings-btn');
+      const modelBtn = document.getElementById('chat-model-btn');
       const closeSettingsBtn = document.getElementById('close-settings-btn');
-      const geminiInput = document.getElementById('gemini-key-input');
+      const keyInput = document.getElementById('openrouter-key-input');
+      const checkKeyBtn = document.getElementById('check-key-btn');
+      const keyStatus = document.getElementById('ai-key-status');
+      const modelBlock = document.getElementById('ai-model-block');
+      const modelSearch = document.getElementById('model-search');
+      const modelSelect = document.getElementById('model-select');
+      const modelInfo = document.getElementById('model-info');
       const saveKeyBtn = document.getElementById('save-key-btn');
       const clearKeyBtn = document.getElementById('clear-key-btn');
 
-      if (openSettingsBtn) {
-        scope.listen(openSettingsBtn, 'click', () => {
-          geminiInput.value = '';
-          clearKeyBtn.disabled = !getAIKey();
-          settingsModal.classList.add('open');
-        });
+      let models = [];
+      let checkedKey = '';
+      let chosenModel = null;
+      let checkRun = 0;
+      let settingsOpener = null;
+
+      const texts = () => I18N[currentLang] || I18N.uz;
+
+      function showModelName() {
+        document.getElementById('chat-model-name').textContent = getAIModel()?.name || texts().defaultModel;
       }
-      if (closeSettingsBtn) {
-        scope.listen(closeSettingsBtn, 'click', () => settingsModal.classList.remove('open'));
+
+      function setKeyStatus(text, state = '') {
+        keyStatus.textContent = text;
+        keyStatus.dataset.state = state;
       }
-      if (settingsModal) {
-        scope.listen(settingsModal, 'click', (e) => {
-          if (e.target === settingsModal) settingsModal.classList.remove('open');
-        });
+
+      function describeModel(model) {
+        const t = texts();
+        if (model.prompt_price === null || model.completion_price === null) return t.modelVaries;
+        if (!model.prompt_price && !model.completion_price) return t.modelFree;
+        const usd = value => `$${value < 0.1 ? +value.toFixed(4) : value.toFixed(2)}`;
+        return t.modelPrice.replace('{in}', usd(model.prompt_price)).replace('{out}', usd(model.completion_price));
       }
-      if (saveKeyBtn) {
-        scope.listen(saveKeyBtn, 'click', () => {
-          const val = geminiInput.value.trim();
-          if (val) {
-            setAIKey(val);
-            geminiInput.value = '';
-            alert(currentLang === 'ru' ? "Ключ Gemini API сохранен!" : (currentLang === 'en' ? "Gemini API key saved!" : "Gemini API kaliti saqlandi!"));
-          }
-          settingsModal.classList.remove('open');
-        });
+
+      function chooseModel(model) {
+        chosenModel = model;
+        modelInfo.textContent = model ? `${model.id}. ${describeModel(model)}` : '';
+        saveKeyBtn.disabled = !checkedKey || !model;
       }
-      if (clearKeyBtn) {
-        scope.listen(clearKeyBtn, 'click', () => {
-          setAIKey('');
-          geminiInput.value = '';
-          alert(currentLang === 'ru' ? "Ключ удален. Используется движок RCGA Agro-Expert RAG." : (currentLang === 'en' ? "Key cleared. Using RCGA Agro-Expert RAG engine." : "Kalit tozalandi. Tizim RCGA Agro-Expert RAG tizimidan foydalanadi."));
-          settingsModal.classList.remove('open');
-        });
+
+      function renderModels() {
+        const words = modelSearch.value.toLowerCase().split(/\s+/).filter(Boolean);
+        const found = models.filter(m => words.every(w => `${m.name} ${m.id}`.toLowerCase().includes(w)));
+        modelSelect.replaceChildren(...found.map(m => new Option(m.name, m.id)));
+        const shown = found.find(m => m.id === chosenModel?.id) || (words.length ? found[0] : null);
+        modelSelect.value = shown?.id ?? '';
+        chooseModel(shown || null);
+        if (shown) modelSelect.selectedOptions[0]?.scrollIntoView({ block: 'nearest' });
+        else if (!found.length) modelInfo.textContent = texts().modalNoMatch;
       }
+
+      function resetKeyCheck() {
+        checkRun++;
+        checkedKey = '';
+        models = [];
+        modelBlock.hidden = true;
+        modelSearch.value = '';
+        checkKeyBtn.disabled = false;
+        chooseModel(null);
+        setKeyStatus('');
+      }
+
+      async function checkKey() {
+        const key = keyInput.value.trim() || getAIKey();
+        resetKeyCheck();
+        if (!key) {
+          setKeyStatus(texts().modalKeyEmpty, 'error');
+          keyInput.focus();
+          return;
+        }
+        const run = checkRun;
+        checkKeyBtn.disabled = true;
+        setKeyStatus(texts().modalChecking);
+        const result = await RCGA_API.getAIModels(key, currentLang, scope.signal);
+        if (!scope.active || run !== checkRun) return;
+        checkKeyBtn.disabled = false;
+        if (result.error) {
+          setKeyStatus(result.error, 'error');
+          return;
+        }
+        checkedKey = key;
+        models = result.models;
+        const wanted = getAIModel()?.id;
+        chosenModel = models.find(m => m.id === wanted) || models.find(m => m.id === result.default_model) || models[0];
+        setKeyStatus(key === getAIKey() ? texts().modalSavedKey : texts().modalKeyOk, 'ok');
+        modelBlock.hidden = false;
+        renderModels();
+      }
+
+      function openSettings(event) {
+        settingsOpener = event.currentTarget;
+        keyInput.value = '';
+        resetKeyCheck();
+        clearKeyBtn.hidden = !getAIKey();
+        settingsModal.classList.add('open');
+        keyInput.focus();
+        if (getAIKey()) checkKey();
+      }
+
+      function closeSettings() {
+        checkRun++;
+        keyInput.value = '';
+        settingsModal.classList.remove('open');
+        settingsOpener?.focus();
+      }
+
+      scope.listen(openSettingsBtn, 'click', openSettings);
+      scope.listen(modelBtn, 'click', openSettings);
+      scope.listen(closeSettingsBtn, 'click', closeSettings);
+      scope.listen(settingsModal, 'click', (e) => { if (e.target === settingsModal) closeSettings(); });
+      scope.listen(settingsModal, 'keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
+      scope.listen(keyInput, 'input', resetKeyCheck);
+      scope.listen(keyInput, 'keydown', (e) => { if (e.key === 'Enter') checkKey(); });
+      scope.listen(checkKeyBtn, 'click', checkKey);
+      scope.listen(modelSearch, 'input', renderModels);
+      scope.listen(modelSelect, 'change', () => chooseModel(models.find(m => m.id === modelSelect.value) || null));
+      scope.listen(saveKeyBtn, 'click', () => {
+        setAIKey(checkedKey, { id: chosenModel.id, name: chosenModel.name });
+        showModelName();
+        closeSettings();
+      });
+      scope.listen(clearKeyBtn, 'click', () => {
+        setAIKey('');
+        showModelName();
+        closeSettings();
+      });
 
       scope.listen(window, 'pagehide', saveChatState);
       scope.onCleanup(saveChatState);

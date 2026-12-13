@@ -1,6 +1,7 @@
 import { RCGA_API } from './api-client.js';
 import { setHTML, setMessageHTML } from '../src/security';
 import { getChatState } from '../src/browser-session';
+import { formatMarkdown } from '../src/chat-markdown';
 // RCGA Digital Platform — Floating AI Chatbot Widget (Multilingual UZ/RU/EN)
 // Matches screenshots 2 and 3: floating bottom-right launcher + popup card
 
@@ -209,12 +210,7 @@ export function initWidget(scope) {
     if (role === 'user') {
       msgEl.textContent = content;
     } else {
-      // Basic markdown bolding & formatting
-      let formatted = escapeHtml(content)
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/`([^`]+)`/g, '<code class="doi-badge">$1</code>')
-        .replace(/\n/g, '<br/>');
-      setMessageHTML(msgEl, `<div>${formatted}</div>`);
+      setMessageHTML(msgEl, `<div class="rcga-md">${formatMarkdown(content)}</div>`);
     }
 
     body.appendChild(msgEl);
@@ -258,13 +254,6 @@ export function initWidget(scope) {
       typingEl.remove();
       appendMessage('assistant', t.error);
     }
-  }
-
-  function escapeHtml(str) {
-    return (str || '').replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
   }
 
   // Initial language setup
