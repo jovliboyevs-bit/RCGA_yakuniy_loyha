@@ -3,11 +3,46 @@
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; z-index: 10000;
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+      /* visibility keeps the closed dialog out of the tab order */
+      opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0s 0.2s;
     }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-backdrop.open { opacity: 1; visibility: visible; transition: opacity 0.2s ease; }
     .modal-card {
-      background: #fff; width: 460px; max-width: 90vw; border-radius: 18px;
-      padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      background: #fff; width: 480px; max-width: 90vw; max-height: 90dvh; overflow: auto;
+      border-radius: 18px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .ai-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .ai-modal-head h3 { font-family: var(--serif); font-size: 19px; color: var(--ink-950); }
+    .ai-modal-close { background: none; border: 0; font-size: 22px; line-height: 1; padding: 8px; margin: -8px; cursor: pointer; color: var(--ink-500); }
+    .ai-modal-desc { font-size: 13.5px; line-height: 1.5; color: var(--ink-600); margin-bottom: 18px; }
+    .ai-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .ai-label-row a { font-size: 12.5px; color: var(--green-700); text-decoration: underline; }
+    .ai-label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-900); margin-bottom: 6px; }
+    .ai-key-row { display: flex; gap: 8px; }
+    .ai-input { width: 100%; min-width: 0; padding: 10px 12px; border: 1.5px solid var(--ink-200); border-radius: 8px; font-family: var(--sans); font-size: 14px; }
+    .ai-key-row .ai-input { font-family: var(--mono); font-size: 13px; }
+    .ai-key-row .btn { flex: none; border-radius: 8px; }
+    .ai-status { min-height: 20px; margin: 8px 0 12px; font-size: 13px; line-height: 1.5; color: var(--ink-600); }
+    .ai-status[data-state="ok"] { color: var(--green-700); }
+    .ai-status[data-state="error"] { color: #b42318; }
+    .ai-model-select { width: 100%; margin-top: 8px; padding: 4px; border: 1.5px solid var(--ink-200); border-radius: 8px; font-family: var(--sans); font-size: 14px; }
+    .ai-model-select option { padding: 5px 8px; border-radius: 5px; }
+    .ai-model-info { min-height: 40px; margin-top: 8px; font-size: 12.5px; line-height: 1.6; color: var(--ink-600); overflow-wrap: anywhere; }
+    .ai-modal-actions .btn[hidden] { display: none; }
+    .ai-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .ai-key-row .btn:disabled, .ai-modal-actions .btn:disabled { opacity: 0.5; cursor: default; pointer-events: none; }
+    .chat-model-chip {
+      display: inline-flex; align-items: center; height: 34px; max-width: 240px; padding: 0 12px;
+      border: 1px solid var(--ink-200); border-radius: 8px; background: transparent; cursor: pointer;
+      font-family: var(--sans); font-size: 13px; color: var(--ink-700);
+    }
+    .chat-model-chip:hover { background: var(--ink-100); color: var(--ink-900); }
+    .chat-model-chip span, #chat-session-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-top-title { min-width: 0; }
+    .chat-top-title .chat-icon-btn, .chat-top-title .chat-status-dot { flex: none; }
+    .chat-top-actions { flex: none; margin-left: 12px; }
+    @media (max-width: 40rem) {
+      .chat-model-chip { max-width: 132px; }
+      .ai-input, .ai-key-row .ai-input, .ai-model-select { font-size: 16px; }
     }
   
