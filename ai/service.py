@@ -4,13 +4,13 @@ from typing import Any, Dict, List, Optional
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage
 
-from backend.app.ai import llm as providers
-from backend.app.ai.build_graph import build_graph
-from backend.app.ai.config import HISTORY_MESSAGES, MESSAGE_MAX_CHARS
-from backend.app.ai.fallback import builtin_answer
-from backend.app.ai.llm import LLMError
-from backend.app.ai.openrouter import clean_model_id, clean_user_key
-from backend.app.ai.state import AgentContext
+from ai import llm as providers
+from ai.build_graph import build_graph
+from ai.config import HISTORY_MESSAGES, MESSAGE_MAX_CHARS
+from ai.fallback import builtin_answer
+from ai.llm import LLMError
+from ai.openrouter import clean_model_id, clean_user_key
+from ai.state import AgentContext
 from backend.app.core.config import settings
 from backend.app.core.i18n import CAREC_LANGUAGES, DEFAULT_LANGUAGE
 

@@ -16,10 +16,10 @@ from langgraph.prebuilt import ToolNode
 from langgraph.prebuilt.tool_node import ToolInvocationError
 from langgraph.runtime import Runtime
 
-from backend.app.ai.config import MAX_TOOL_ROUNDS
-from backend.app.ai.llm import LLMError, call_llm
-from backend.app.ai.prompts.common import specialist_prompt
-from backend.app.ai.state import AgentContext, AgentState, SpecialistState
+from ai.config import MAX_TOOL_ROUNDS
+from ai.llm import LLMError, call_llm
+from ai.prompts.common import specialist_prompt
+from ai.state import AgentContext, AgentState, SpecialistState
 
 
 @dataclass(frozen=True)

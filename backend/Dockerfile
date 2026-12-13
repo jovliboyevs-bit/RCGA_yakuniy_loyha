@@ -1,4 +1,4 @@
-# Build context: repository root (the code imports the `backend.app...` package).
+# Build context: repository root (the code imports the `backend.app...` and `ai` packages).
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -12,6 +12,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY alembic.ini run.py ./
+COPY ai ./ai
 COPY backend ./backend
 
 RUN useradd --create-home --uid 1000 rcga \

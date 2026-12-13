@@ -9,18 +9,18 @@ START --> router -+                   +--> writer --> END
 The router picks one specialist, or both at once when a question has two parts.
 Each specialist is a graph of its own (agents/specialist.py) that uses tools in a loop.
 
-Print the current graph as a Mermaid diagram:  python -m backend.app.ai.build_graph
+Print the current graph as a Mermaid diagram:  python -m ai.build_graph
 """
 from functools import lru_cache
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
-from backend.app.ai.agents import DEFAULT_SPECIALIST, SPECIALISTS
-from backend.app.ai.agents.router import build_router
-from backend.app.ai.agents.specialist import build_specialist
-from backend.app.ai.agents.writer import writer
-from backend.app.ai.state import AgentContext, AgentState
+from ai.agents import DEFAULT_SPECIALIST, SPECIALISTS
+from ai.agents.router import build_router
+from ai.agents.specialist import build_specialist
+from ai.agents.writer import writer
+from ai.state import AgentContext, AgentState
 
 
 @lru_cache(maxsize=1)

@@ -1,9 +1,9 @@
-"""HTTP API of the RCGA Assistant. The agent itself lives in backend/app/ai."""
+"""HTTP API of the RCGA Assistant. The agent itself lives in ai/."""
 from fastapi import APIRouter, HTTPException, Request
 
-from backend.app.ai.llm import LLMError
-from backend.app.ai.openrouter import models_for_key
-from backend.app.ai.service import answer_question
+from ai.llm import LLMError
+from ai.openrouter import models_for_key
+from ai.service import answer_question
 from backend.app.core.config import settings
 from backend.app.core.limiter import limiter
 from backend.app.schemas.ai import AIChatRequest, AIChatResponse, AIModelsRequest, AIModelsResponse

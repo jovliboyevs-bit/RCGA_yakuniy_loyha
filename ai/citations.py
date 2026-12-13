@@ -2,9 +2,9 @@
 import re
 from typing import List, Sequence, Tuple
 
-from backend.app.ai.config import MAX_SOURCES
-from backend.app.ai.state import Source
-from backend.app.ai.tools.common import normalize
+from ai.config import MAX_SOURCES
+from ai.state import Source
+from ai.tools.common import normalize
 
 _REF = r"(?:publication|resource|news|event|institution|indicator):\d+"
 _MARK = rf"\[{{1,2}}\s*{_REF}(?:\s*[,;]\s*{_REF})*\s*\]{{1,2}}"

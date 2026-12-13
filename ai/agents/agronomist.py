@@ -1,6 +1,6 @@
-from backend.app.ai.agents.specialist import Specialist
-from backend.app.ai.prompts.agronomist import AGRONOMIST_PROMPT
-from backend.app.ai.tools import search_library, search_publications
+from ai.agents.specialist import Specialist
+from ai.prompts.agronomist import AGRONOMIST_PROMPT
+from ai.tools import search_library, search_publications
 
 AGRONOMIST = Specialist(
     name="agronomist",

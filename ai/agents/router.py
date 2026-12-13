@@ -4,10 +4,10 @@ from typing import Any, Dict, Mapping
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.runtime import Runtime
 
-from backend.app.ai.agents.specialist import Specialist
-from backend.app.ai.llm import call_llm
-from backend.app.ai.prompts.router import ROUTER_PROMPT
-from backend.app.ai.state import AgentContext, AgentState
+from ai.agents.specialist import Specialist
+from ai.llm import call_llm
+from ai.prompts.router import ROUTER_PROMPT
+from ai.state import AgentContext, AgentState
 
 
 def build_router(specialists: Mapping[str, Specialist], default: str):

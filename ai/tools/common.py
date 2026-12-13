@@ -6,7 +6,7 @@ from typing import Any, Callable, Dict, List, Sequence, Tuple
 from sqlalchemy import String, cast, or_
 from sqlalchemy.orm import Session
 
-from backend.app.ai.state import Source
+from ai.state import Source
 from backend.app.db import database
 from backend.app.models import user  # noqa: F401  Resource and Institution refer to User by name
 

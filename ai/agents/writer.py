@@ -5,8 +5,8 @@ keeps every fact as it was written and saves the visitor several seconds.
 """
 from typing import Any, Dict
 
-from backend.app.ai.citations import cite
-from backend.app.ai.state import AgentState
+from ai.citations import cite
+from ai.state import AgentState
 
 
 def writer(state: AgentState) -> Dict[str, Any]:
