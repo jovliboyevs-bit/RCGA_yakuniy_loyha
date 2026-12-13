@@ -10,6 +10,7 @@ from backend.app.models.publication import Publication
 from backend.app.models.institution import Institution
 from backend.app.models.resource import Indicator
 from backend.app.core.security import get_password_hash
+from backend.app.core.config import settings
 
 def seed_db():
     print("Creating tables...")
@@ -18,19 +19,19 @@ def seed_db():
 
     try:
         # 1. Super Admin User
-        admin_user = db.query(User).filter(User.email == "admin@rcga.org").first()
+        admin_user = db.query(User).filter(User.email == settings.ADMIN_EMAIL).first()
         if not admin_user:
             admin = User(
-                email="admin@rcga.org",
+                email=settings.ADMIN_EMAIL,
                 full_name="RCGA Administrator",
-                hashed_password=get_password_hash("Admin2026!#"),
+                hashed_password=get_password_hash(settings.ADMIN_PASSWORD),
                 role="SUPERADMIN",
                 organization="Regional Center for Green Agriculture",
                 country="UZ",
                 is_verified=True
             )
             db.add(admin)
-            print("Added admin user (admin@rcga.org / Admin2026!#)")
+            print(f"Added admin user ({settings.ADMIN_EMAIL})")
         else:
             admin_user.role = "SUPERADMIN"
             admin_user.is_verified = True
