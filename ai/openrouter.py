@@ -8,8 +8,8 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
-from backend.app.ai import config
-from backend.app.ai.llm import LLMError, error_code_for
+from ai import config
+from ai.llm import LLMError, error_code_for
 
 USER_KEY_RE = re.compile(r"sk-or-[A-Za-z0-9_-]{16,200}")
 MODEL_ID_RE = re.compile(r"~?[A-Za-z0-9][A-Za-z0-9._:/-]{1,150}")

@@ -2,7 +2,7 @@ import json
 
 from langchain_core.tools import tool
 
-from backend.app.ai.tools.common import open_session
+from ai.tools.common import open_session
 from backend.app.models.event import Event
 from backend.app.models.institution import Institution
 from backend.app.models.news import News

@@ -4,10 +4,10 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.app.ai import tools
-from backend.app.ai.citations import cite
-from backend.app.ai.config import MAX_TOOL_ROUNDS
-from backend.app.ai.state import AgentContext
+from ai import tools
+from ai.citations import cite
+from ai.config import MAX_TOOL_ROUNDS
+from ai.state import AgentContext
 from backend.app.core.config import settings
 from backend.app.db import database
 from backend.app.main import app

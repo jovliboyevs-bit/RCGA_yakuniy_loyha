@@ -9,7 +9,7 @@ from typing import Any, Dict, List
 from sqlalchemy import String, cast, or_
 from sqlalchemy.orm import Session
 
-from backend.app.ai.tools.common import open_session
+from ai.tools.common import open_session
 from backend.app.models.publication import Publication
 
 MODEL_NAME = "RCGA-AgroAI-Engine (CAREC RAG)"

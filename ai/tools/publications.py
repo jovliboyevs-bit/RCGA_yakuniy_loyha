@@ -1,8 +1,8 @@
 from langchain_core.tools import tool
 from langgraph.prebuilt import ToolRuntime
 
-from backend.app.ai.state import AgentContext
-from backend.app.ai.tools.common import ToolResult, open_session, search, shorten
+from ai.state import AgentContext
+from ai.tools.common import ToolResult, open_session, search, shorten
 from backend.app.core.i18n import get_localized_text
 from backend.app.models.publication import Publication
 

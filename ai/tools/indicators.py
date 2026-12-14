@@ -3,8 +3,8 @@ from typing import Literal, Optional
 from langchain_core.tools import tool
 from langgraph.prebuilt import ToolRuntime
 
-from backend.app.ai.state import AgentContext
-from backend.app.ai.tools.common import ToolResult, open_session, search
+from ai.state import AgentContext
+from ai.tools.common import ToolResult, open_session, search
 from backend.app.core import catalog
 from backend.app.core.i18n import get_localized_text
 from backend.app.models.resource import Indicator, IndicatorValue

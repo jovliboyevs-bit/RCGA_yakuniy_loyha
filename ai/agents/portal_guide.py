@@ -1,6 +1,6 @@
-from backend.app.ai import tools
-from backend.app.ai.agents.specialist import Specialist
-from backend.app.ai.prompts.portal_guide import PORTAL_GUIDE_PROMPT
+from ai import tools
+from ai.agents.specialist import Specialist
+from ai.prompts.portal_guide import PORTAL_GUIDE_PROMPT
 
 PORTAL_GUIDE = Specialist(
     name="portal_guide",

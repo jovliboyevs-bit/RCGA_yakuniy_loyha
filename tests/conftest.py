@@ -57,7 +57,7 @@ def tool_results(body):
 
 @pytest.fixture
 def provider(monkeypatch):
-    from backend.app.ai import config, openrouter
+    from ai import config, openrouter
     from backend.app.core.config import settings
     from backend.app.core.limiter import limiter
 
